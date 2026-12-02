@@ -851,7 +851,7 @@ function renderProductsPage() {
         selectedVariantIndex = Number(variantSelect.value);
         price.textContent = money(p.variants[selectedVariantIndex].price);
       });
-      const sizeLabel = document.createElement("label");
+      const sizeLabel = document.createElement("div");
       sizeLabel.className = "size-row";
       sizeLabel.append("Size", variantSelect);
       actions.appendChild(sizeLabel);

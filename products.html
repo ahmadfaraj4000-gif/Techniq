@@ -465,7 +465,31 @@
     .card-body .bestfor {margin:5px 0 3px;line-height:1.5;color:#514943}
     .bestfor strong {display:block;margin-bottom:3px;color:#352f2c;font-weight:600}
     .card-actions {min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
-    .size-row {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:#62544d}
+    .size-row {
+      display:flex;align-items:center;gap:7px;
+      font:500 12px/1.4 Inter,Arial,sans-serif;color:#69594e;
+    }
+    .size-row .tq-select {width:5.4rem;max-width:100%;min-width:0}
+    .size-row .tq-select-trigger {
+      min-height:36px;padding:6px 22px 6px 9px;border:1px solid #d8c6bb;
+      border-radius:12px;background:#fffaf7;color:#624a3b;
+      font:500 13px/1.3 Inter,Arial,sans-serif;white-space:nowrap;
+    }
+    .size-row .tq-select-trigger::after {
+      top:13px;right:10px;width:5px;height:5px;border-color:#856c5b;
+    }
+    .size-row .is-open .tq-select-trigger::after {top:16px}
+    .size-row .tq-select-menu {
+      top:auto;bottom:calc(100% + 4px);padding:3px;
+      background:#fffaf7;border:1px solid #d8c6bb;border-radius:12px;
+    }
+    .size-row .tq-select-option {
+      min-height:32px;display:flex;align-items:center;padding:5px 15px 5px 5px;
+      font:500 13px/1.3 Inter,Arial,sans-serif;color:#624a3b;white-space:nowrap;
+    }
+    .size-row .tq-select-option[aria-selected=true]::after {right:3px}
+    .size-row .tq-select-option.is-active,.size-row .tq-select-option:hover {background:#f5e5dc}
+    .size-row .tq-select-option[aria-selected=true] {background:#f1d5c7}
     .size-row select {min-width:0;height:44px;padding:5px 6px}
     .card-actions .card-add-button {width:100%;font-weight:600}
     @media(max-width:640px){
@@ -677,6 +701,7 @@
 </script>
 
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
+<link rel="stylesheet" href="assets/techniq-select.css?v=2"><script defer src="assets/techniq-select.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=21abfcf05c">
 <script defer src="assets/studio.js"></script>
 </head>
@@ -742,7 +767,7 @@
 <div class="checks" id="productTypeFilters"></div>
 </div>
 </aside>
-<script src="products.js?v=374c643269"></script>
+<script src="products.js?v=a0f1f867d1"></script>
 
 
 

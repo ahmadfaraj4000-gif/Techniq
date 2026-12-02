@@ -505,6 +505,24 @@ function injectCartStyles() {
       text-align:center;
       line-height:1.4;
     }
+    @media (max-width: 768px){
+      .techniq-cart-fab{
+        left:0;
+        right:0;
+        bottom:0;
+        width:100%;
+        min-height:54px;
+        justify-content:center;
+        border-radius:0;
+        padding:13px 18px calc(13px + env(safe-area-inset-bottom));
+        font-size:16px;
+        font-weight:700;
+      }
+      body:has(.techniq-cart-fab){
+        padding-bottom:calc(54px + env(safe-area-inset-bottom) + var(--consent-height,0px));
+      }
+      body:has(.drawer.open) .techniq-cart-fab{visibility:hidden}
+    }
     @media (max-width: 640px){
   .techniq-cart-panel{
     width:100vw;

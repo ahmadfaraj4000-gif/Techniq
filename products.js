@@ -821,13 +821,11 @@ function renderProductsPage() {
     category.className = "product-kind";
     category.textContent = p.productType.join(" · ");
 
-    const best = document.createElement("details");
+    const best = document.createElement("p");
     best.className = "bestfor";
-    const summary = document.createElement("summary");
-    summary.textContent = "Best for";
-    const guidance = document.createElement("p");
-    guidance.textContent = bestForLine(p);
-    best.append(summary, guidance);
+    const bestLabel = document.createElement("strong");
+    bestLabel.textContent = "Best for";
+    best.append(bestLabel, bestForLine(p));
 
     const actions = document.createElement("div");
     actions.className = "card-actions";

@@ -85,6 +85,6 @@
 
   addToCartBtn.addEventListener("click", () => {
     const selectedVariant = product.variants[Number(variantSelect.value)];
-    window.addToCart(product, selectedVariant);
+    window.addToCart(product, selectedVariant, addToCartBtn);
   });
 })();

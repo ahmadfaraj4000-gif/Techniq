@@ -240,7 +240,9 @@ function cartCount(cart = getCart()) {
   return cart.reduce((sum, item) => sum + Number(item.quantity), 0);
 }
 
-function addToCart(product, variant) {
+const addedFeedbackTimers = new WeakMap();
+
+function addToCart(product, variant, button) {
   const cart = getCart();
   const cartId = `${product.id}__${variant.name}`;
 
@@ -261,7 +263,16 @@ function addToCart(product, variant) {
   }
 
   saveCart(cart);
-  openCartDrawer();
+  const status = document.getElementById("techniqCartStatus");
+  if (status) status.textContent = `${product.name} added. Cart now contains ${cartCount(cart)} items.`;
+  if (button) {
+    clearTimeout(addedFeedbackTimers.get(button));
+    button.textContent = "✓ Added";
+    addedFeedbackTimers.set(button, setTimeout(() => {
+      button.textContent = "Add to Routine";
+      addedFeedbackTimers.delete(button);
+    }, 1800));
+  }
 }
 
 function changeCartQuantity(cartId, change) {
@@ -346,6 +357,7 @@ function injectCartStyles() {
       align-items:center;
       gap:0.3em;
     }
+    .techniq-cart-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .techniq-cart-count{
       font-variant-numeric:tabular-nums;
     }
@@ -560,6 +572,7 @@ function injectCartUI() {
       Cart <span class="techniq-cart-count" id="techniqCartCount">(0)</span>
     </button>
 
+    <span class="techniq-cart-status" id="techniqCartStatus" role="status"></span>
     <aside class="techniq-cart-panel" id="techniqCartPanel" aria-hidden="true">
       <div class="techniq-cart-head">
         <h3>Your Routine</h3>
@@ -864,7 +877,7 @@ function renderProductsPage() {
     addButton.setAttribute("aria-label", `Add ${p.name} to your routine`);
     addButton.addEventListener("click", (event) => {
       event.stopPropagation();
-      addToCart(p, p.variants[selectedVariantIndex]);
+      addToCart(p, p.variants[selectedVariantIndex], addButton);
     });
     addButton.addEventListener("keydown", (event) => event.stopPropagation());
     actions.appendChild(addButton);

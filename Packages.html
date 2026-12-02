@@ -423,6 +423,11 @@
       .footer-inner { grid-template-columns: 1fr; }
       .footer-bottom { flex-direction: column; }
     }
+      body.products :is(.gift-card-section .gift-card-cta, .package-card > a) {
+      min-height:48px;
+      padding:12px clamp(20px,4vw,32px) !important;
+      font:600 16px/1.4 Inter,Arial,sans-serif !important;
+    }
   </style>
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=21abfcf05c">

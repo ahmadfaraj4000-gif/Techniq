@@ -393,14 +393,6 @@ function injectCartStyles() {
       font-size:24px;
       font-weight:500;
     }
-    .techniq-cart-close{
-      border:1px solid rgba(0,0,0,.1);
-      background:#fff;
-      width:38px;
-      height:38px;
-      border-radius:12px;
-      cursor:pointer;
-    }
     .techniq-cart-items{
       padding:16px;
       overflow:auto;
@@ -576,7 +568,7 @@ function injectCartUI() {
     <aside class="techniq-cart-panel" id="techniqCartPanel" aria-hidden="true">
       <div class="techniq-cart-head">
         <h3>Your Routine</h3>
-        <button class="techniq-cart-close" id="techniqCartClose" type="button">✕</button>
+        <button class="studio-x" id="techniqCartClose" type="button" aria-label="Close cart"></button>
       </div>
       <div class="techniq-cart-items" id="techniqCartItems"></div>
       <div class="techniq-cart-foot">

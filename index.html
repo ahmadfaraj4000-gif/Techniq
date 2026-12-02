@@ -302,14 +302,6 @@
       gap: 60px;
       align-items: center;
     }
-    .hero-eyebrow {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #9f7e6b;
-      margin-bottom: 16px;
-      display: block;
-    }
     .hero-tagline {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.3rem, 4vw, 3.2rem);
@@ -327,9 +319,28 @@
       margin-bottom: 30px;
       max-width: 460px;
     }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero-actions .btn-primary,
-    .hero-actions .btn-secondary { padding: 0.8rem 1.8rem; font-size: 0.9rem; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    body.home .hero-actions a.btn-primary,
+    body.home .hero-actions a.btn-secondary {
+      box-sizing: border-box;
+      padding: 10px 16px !important;
+    }
+    body.home .hero-actions a.btn-primary {
+      width: 160px;
+      min-height: 48px;
+      font-size: 16px !important;
+      line-height: 1.25 !important;
+    }
+    body.home .hero-actions a.btn-secondary {
+      width: 134px;
+      min-height: 44px;
+      font-size: 14px !important;
+      line-height: 1.25 !important;
+      font-weight: 500 !important;
+      --action-fill: transparent;
+      --action-hover: transparent;
+      --action-press: transparent;
+    }
 
     .hero-right { display: flex; align-items: center; justify-content: center; }
     .hero-logo-wrap {
@@ -743,7 +754,6 @@
       .hero-split { padding: 36px 18px 42px; gap: 26px; }
       .hero-logo-wrap { width: min(100%, 270px); height: 325px; }
       .hero-actions { align-items: center; flex-direction: column; }
-      .hero-actions .btn-primary, .hero-actions .btn-secondary { width: fit-content; max-width: 100%; min-height: 44px; }
       .services-section, .story-strip, .testimonials-section, .faq-section { padding-left: 18px; padding-right: 18px; }
       .story-strip { padding-top: 52px; padding-bottom: 52px; }
       .story-photo, .story-photo img { min-height: 420px; }

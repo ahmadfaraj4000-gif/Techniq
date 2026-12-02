@@ -1,0 +1,15 @@
+body {margin:0;background:linear-gradient(135deg,#f1f1f6,white 32rem);color:#302d2b;font:400 16px/1.65 Inter,Arial,sans-serif}
+.guide {max-width:1060px;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1.2rem,4vw,3rem)}
+.guide-intro {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.guide h1,.guide h2 {font-family:'Playfair Display',Georgia,serif;font-weight:400;color:#382f2a}
+.guide h1 {font-size:clamp(2.25rem,4.6vw,3.75rem);line-height:1.1;margin:0 0 1.1rem}
+.guide h2 {font-size:clamp(1.45rem,3vw,2rem);line-height:1.25;margin:1.65rem 0 .6rem}
+.guide p {margin:0 0 1rem}
+.guide figure {margin:0;max-width:340px;justify-self:center}
+.guide img {display:block;width:100%;height:auto;border-radius:18px}
+.guide figcaption {color:#64584f;font-size:.875rem;margin-top:.6rem}
+.guide a {color:#624737;text-underline-offset:.18em}
+.guide .shop-link {display:inline-block;padding:.7rem 1.4rem;background:#ebbba8;border-radius:2rem;text-decoration:none;font-weight:600}
+.guide-copy {max-width:70ch;margin:2rem auto 0}
+.guide-copy aside {border-top:1px solid #d8cdc6;margin-top:2rem}
+@media(max-width:680px){.guide-intro{grid-template-columns:1fr;gap:1.4rem}.guide figure{max-width:240px}.guide-copy{margin-top:1.5rem}}

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://techniqskinandbeauty.com/</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://techniqskinandbeauty.com/skincare-manchester-ct.html</loc><lastmod>2026-07-11</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
   <url><loc>https://techniqskinandbeauty.com/facials-manchester-vernon-ct.html</loc><lastmod>2026-07-11</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -32,4 +32,7 @@
   <url><loc>https://techniqskinandbeauty.com/product.html?id=retinol-2-scrub</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://techniqskinandbeauty.com/product.html?id=revitalizing-cucumber-treatment</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://techniqskinandbeauty.com/product.html?id=vita-c-green-tea-serum</loc><lastmod>2026-07-11</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://techniqskinandbeauty.com/barrier-balancing-moisturizer-dry-skin.html</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://techniqskinandbeauty.com/images/barrier-balancing-moisturizer.png</image:loc></image:image></url>
+  <url><loc>https://techniqskinandbeauty.com/mandelic-brightening-serum-uneven-skin-tone.html</loc><lastmod>2026-12-02</lastmod><image:image><image:loc>https://techniqskinandbeauty.com/images/mandelic-brightening-serum.png</image:loc></image:image></url>
+  <url><loc>https://techniqskinandbeauty.com/online-skincare-consultation-guide.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

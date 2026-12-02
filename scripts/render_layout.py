@@ -13,7 +13,10 @@ GUIDES = [('Skincare in Manchester, CT', 'skincare-manchester-ct.html'),
           ('Facials in Manchester & Vernon', 'facials-manchester-vernon-ct.html'),
           ('Acne facials in Vernon, CT', 'acne-facial-vernon-ct.html'),
           ('Acne & corrective skincare in Vernon', 'acne-corrective-vernon-ct.html'),
-          ('Brazilian waxing near Manchester, CT', 'brazilian-wax-manchester-ct.html')]
+          ('Brazilian waxing near Manchester, CT', 'brazilian-wax-manchester-ct.html'),
+          ('Barrier Balancing Moisturizer for dry-feeling skin', 'barrier-balancing-moisturizer-dry-skin.html'),
+          ('Mandelic Brightening Serum for uneven skin tone', 'mandelic-brightening-serum-uneven-skin-tone.html'),
+          ('Online skincare consultation guide', 'online-skincare-consultation-guide.html')]
 LEGAL = [('Booking & shop policies', 'policies.html'), ('Privacy policy', 'privacy.html'),
          ('Terms', 'terms.html'), ('Cookie policy', 'cookie-policy.html'), ('Accessibility', 'accessibility.html'),
          ('Cookie settings', 'cookie-policy.html#settings')]

@@ -617,6 +617,7 @@ function openCartDrawer() {
   if (panel) {
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
+    document.getElementById("techniqCartClose").focus({preventScroll:true});
   }
 }
 
@@ -625,6 +626,7 @@ function closeCartDrawer() {
   if (panel) {
     panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
+    document.getElementById("techniqCartFab").focus({preventScroll:true});
   }
 }
 

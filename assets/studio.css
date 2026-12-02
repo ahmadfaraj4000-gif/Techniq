@@ -73,6 +73,8 @@ dialog.studio-menu {
 .studio-menu[open] {display:flex;flex-direction:column}
 .studio-menu::backdrop {background:white}
 .studio-menu-top {flex:none;padding:8px var(--studio-gutter);padding-top:max(8px,env(safe-area-inset-top))}
+.studio-menu .studio-x:focus {outline:none!important}
+.studio-menu .studio-x:focus-visible::before,.studio-menu .studio-x:focus-visible::after {height:3px}
 .studio-x {position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
 .studio-x::before,.studio-x::after {content:'';position:absolute;left:10px;top:21px;width:24px;height:2px;background:currentColor;transform:rotate(45deg)}
 .studio-x::after {transform:rotate(-45deg)}

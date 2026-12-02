@@ -472,15 +472,19 @@ function injectCartStyles() {
       font-weight:600;
     }
     .techniq-checkout{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-sizing:border-box;
       width:100%;
+      min-height:52px;
       border:none;
       background:var(--studio-button-fill,#EBBBA8);
       color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
       padding:14px 18px;
       cursor:pointer;
-      font-size:14px;
-      font-weight:600;
+      font:600 17px/1.4 Inter,Arial,sans-serif;
     }
     .techniq-continue{
       width:100%;

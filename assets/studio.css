@@ -42,7 +42,7 @@ a.studio-social {display:grid;place-items:center;width:44px;height:44px;backgrou
 button.studio-toggle {display:none}
 .studio-toggle i {width:23px;height:2px;display:block;background:currentColor}
 :where(button:enabled,a[class]) {touch-action:manipulation}
-body :is(.studio-book,a.btn-primary,a.btn-secondary,.service-book-link,.gift-card-cta,.package-card > a,.promo-cta,.skin-reset-book,.link-btn,.btn-ghost,a.book,.cta a,.add-to-cart,.techniq-checkout,.signup-form button[type=submit]) {
+body :is(.studio-book,a.btn-primary,a.btn-secondary,.service-book-link,.gift-card-cta,.package-card > a,.promo-cta,.skin-reset-book,.link-btn,.btn-ghost,a.book,.cta a,.add-to-cart,.signup-form button[type=submit]) {
   display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;
   min-height:32px;padding:10px min(35px,7vw)!important;border:0!important;border-radius:999px;
   background:var(--action-fill,var(--studio-button-fill))!important;color:var(--action-text,var(--studio-brown))!important;
@@ -74,7 +74,7 @@ dialog.studio-menu {
 .studio-menu::backdrop {background:white}
 .studio-menu-top {flex:none;padding:8px var(--studio-gutter);padding-top:max(8px,env(safe-area-inset-top))}
 .studio-x:focus {outline:none!important}
-.studio-x:focus-visible::before,.studio-x:focus-visible::after {height:3px}
+.studio-x:focus::before,.studio-x:focus::after {height:3px}
 .studio-x {position:relative;appearance:none;-webkit-appearance:none;flex:none}
 .studio-menu .studio-x {position:absolute;left:var(--x);top:var(--y);translate:-50% -50%}
 .studio-x::before,.studio-x::after {content:'';position:absolute;left:10px;top:21px;width:24px;height:2px;background:currentColor;transform:rotate(45deg)}

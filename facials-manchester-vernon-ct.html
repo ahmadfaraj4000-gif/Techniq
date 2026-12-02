@@ -60,7 +60,11 @@ body{
   margin:0;
   font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color:var(--ink);
-  background: #fff;
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(188,192,214,.42), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(235,187,168,.32), transparent 55%),
+    radial-gradient(800px 500px at 50% 100%, rgba(200,225,207,.22), transparent 55%),
+    #fff;
   min-height:100vh;
 }
 a{color:var(--accent);font-weight:600;text-decoration:none}
@@ -125,7 +129,9 @@ p,li{
 .cta-card{
   padding:30px;
   margin-top:36px;
-  background: rgba(255,255,255,.86);
+  background:
+    radial-gradient(600px 240px at 20% 0%, rgba(235,187,168,.26), transparent 60%),
+    rgba(255,255,255,.86);
 }
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn{

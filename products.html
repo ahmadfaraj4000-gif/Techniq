@@ -48,7 +48,11 @@
       margin:0;
       font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color:var(--ink);
-      background: #fff;
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(188,192,214,.55), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(235,187,168,.45), transparent 55%),
+        radial-gradient(800px 500px at 50% 100%, rgba(200,225,207,.38), transparent 55%),
+        #fff;
       min-height:100vh;
     }
 
@@ -329,7 +333,9 @@
       padding:18px 20px 14px;
       overflow:hidden;
       border-bottom:1px solid rgba(0,0,0,.05);
-      background: #f5f1ee;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,.98) 0 32%, rgba(255,255,255,.45) 68%),
+        linear-gradient(135deg, rgba(188,192,214,.18), rgba(235,187,168,.15));
     }
     .img-area img{
       display:block;
@@ -350,7 +356,10 @@
       height:110px;
       border-radius:16px;
       border:1px dashed rgba(0,0,0,0.12);
-      background: rgba(255,255,255,.6);
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(188,198,215,.35), transparent 60%),
+        radial-gradient(460px 260px at 90% 10%, rgba(235,187,168,.35), transparent 60%),
+        rgba(255,255,255,.6);
     }
 
     .card-body{

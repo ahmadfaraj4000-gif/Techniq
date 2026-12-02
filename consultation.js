@@ -17,3 +17,15 @@ async function loadSlots(){try{const response=await fetch(endpoint,{cache:'no-st
 }}
 form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('[type="submit"]');button.disabled=true;showMessage('Preparing your secure checkout…');try{const data=Object.fromEntries(new FormData(form));const response=await fetch(endpoint,{method:'POST',headers:{...publicHeaders,'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok||!result.checkout_url)throw Error(result.error||'Checkout is unavailable.');const url=new URL(result.checkout_url);if(url.protocol!=='https:'||!['square.link','checkout.square.site'].includes(url.hostname))throw Error('Checkout is unavailable.');location.assign(url.href)}catch(e){showMessage(e.message||'Checkout is unavailable. Please call us.',true);button.disabled=false}};
 if(new URLSearchParams(location.search).has('payment'))showMessage('Thank you. Your appointment is confirmed only after Square verifies your payment.');else loadSlots();
+
+// On phones the keyboard and browser chrome can reduce the visible form height.
+const mobileBooking = matchMedia('(max-width:760px)');
+function sizeBookingWindow() {
+  if (!mobileBooking.matches) return;
+  const root = document.documentElement.style;
+  root.setProperty('--booking-viewport', (window.visualViewport?.height ?? innerHeight) + 'px');
+  root.setProperty('--booking-header', document.querySelector('.studio-header').offsetHeight + 'px');
+}
+sizeBookingWindow();
+window.addEventListener('resize', sizeBookingWindow);
+window.visualViewport?.addEventListener('resize', sizeBookingWindow);

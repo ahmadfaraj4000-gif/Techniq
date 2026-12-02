@@ -348,7 +348,7 @@ function injectCartStyles() {
       background:var(--studio-button-fill,#EBBBA8);
       color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
-      padding:13px 18px;
+      padding:13px 18px 10.4px;
       font-family:Inter,sans-serif;
       font-size:14px;
       box-shadow:0 14px 34px rgba(0,0,0,.18);
@@ -523,15 +523,15 @@ function injectCartStyles() {
         right:0;
         bottom:0;
         width:100%;
-        min-height:54px;
+        min-height:calc(50.6px + env(safe-area-inset-bottom));
         justify-content:center;
         border-radius:0;
-        padding:13px 18px calc(13px + env(safe-area-inset-bottom));
+        padding:13px 18px calc(9.6px + env(safe-area-inset-bottom));
         font-size:16px;
         font-weight:700;
       }
       body:has(.techniq-cart-fab){
-        padding-bottom:calc(54px + env(safe-area-inset-bottom) + var(--consent-height,0px));
+        padding-bottom:calc(50.6px + env(safe-area-inset-bottom) + var(--consent-height,0px));
       }
       body:has(.drawer.open) .techniq-cart-fab{visibility:hidden}
     }

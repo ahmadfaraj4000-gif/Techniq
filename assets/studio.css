@@ -1,6 +1,6 @@
 :root {
   --studio-brown: #6b4f3a;
-  --studio-accent: #9f7e6b;
+  --studio-button-fill: #EBBBA8;
   --studio-ink: #302d2b;
   --studio-line: #d8cdc6;
   --studio-paper: #fff;
@@ -45,7 +45,7 @@ button.studio-toggle {display:none}
 body :is(.studio-book,a.btn-primary,a.btn-secondary,.service-book-link,.gift-card-cta,.package-card > a,.promo-cta,.skin-reset-book,.link-btn,.btn-ghost,a.book,.cta a,.add-to-cart,.techniq-checkout,.signup-form button[type=submit]) {
   display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;
   min-height:32px;padding:10px min(35px,7vw)!important;border:0!important;border-radius:999px;
-  background:var(--action-fill,var(--studio-accent))!important;color:var(--action-text,white)!important;
+  background:var(--action-fill,var(--studio-button-fill))!important;color:var(--action-text,var(--studio-brown))!important;
   font:600 10px/12px Inter,Arial,sans-serif!important;letter-spacing:normal;text-align:center;
   text-decoration:none!important;transform:none!important;filter:none;transition:background-color .15s ease;
 }
@@ -58,11 +58,11 @@ body :is(button:enabled,.studio-book,.btn-primary,.btn-secondary,.btn-ghost,.ser
   text-decoration:none!important;
 }
 @media(hover:hover){
-  :is(.studio-book,.btn-primary,.btn-secondary,.btn-ghost,.service-book-link,.gift-card-cta,.package-card>a,.promo-cta,.skin-reset-book,.link-btn,a.book,.cta a,.add-to-cart,.techniq-checkout,.signup-form button):hover {--action-fill:var(--action-hover,var(--studio-accent))}
+  :is(.studio-book,.btn-primary,.btn-secondary,.btn-ghost,.service-book-link,.gift-card-cta,.package-card>a,.promo-cta,.skin-reset-book,.link-btn,a.book,.cta a,.add-to-cart,.techniq-checkout,.signup-form button):hover {--action-fill:var(--action-hover,var(--studio-button-fill))}
   .studio-nav a:hover,.studio-menu nav a:hover,.studio-footer details a:hover {text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 }
-:is(a,button):focus-visible {--action-fill:var(--action-hover,var(--studio-accent))}
-:is(a,button):active {--action-fill:var(--action-press,var(--studio-accent))!important}
+:is(a,button):focus-visible {--action-fill:var(--action-hover,var(--studio-button-fill))}
+:is(a,button):active {--action-fill:var(--action-press,var(--studio-button-fill))!important}
 body :focus-visible {outline:2px solid #76574a!important;outline-offset:2px}
 body button:enabled:not(.studio-x):not(.studio-toggle):not(.studio-choice):is(:hover,:focus-visible) {filter:brightness(.94)}
 body button:enabled:not(.studio-x):not(.studio-toggle):active {filter:brightness(.87)}
@@ -145,10 +145,12 @@ body:has(.studio-consent:not([hidden])) :is(.floating-book-btn,.techniq-cart-fab
 @media print {.studio-pending {opacity:1;translate:none}.studio-header,.studio-menu,.studio-consent {display:none!important}}
 .studio-choice[aria-pressed=true] {background:#e5d9d0;text-decoration:underline;text-underline-offset:3px}
 
+body :is(button.btn-primary,.tq-button-primary, .booking-step button[type="submit"]) {background-color:var(--studio-button-fill);color:var(--studio-brown)}
+
 main code {overflow-wrap:anywhere}
-body.home .floating-book-btn {animation:none!important;transform:none!important;background:var(--action-fill,var(--studio-accent));color:white}
-body.home .floating-book-btn:is(:hover,:focus-visible) {background:var(--studio-accent);color:white}
-body.home .floating-book-btn:active {background:var(--studio-accent);color:white}
+body.home .floating-book-btn {animation:none!important;transform:none!important;background:var(--action-fill,var(--studio-button-fill));color:var(--studio-brown)}
+body.home .floating-book-btn:is(:hover,:focus-visible) {background:var(--studio-button-fill);color:var(--studio-brown)}
+body.home .floating-book-btn:active {background:var(--studio-button-fill);color:var(--studio-brown)}
 body:has(.studio-consent:not([hidden])) .floating-book-btn {visibility:hidden}
 body .studio-social:is(:hover,:focus-visible),button.studio-toggle:is(:hover,:focus-visible) {background:#f5f1ee}
 body .studio-social:active,button.studio-toggle:active {background:#e5d9d0}

@@ -334,8 +334,8 @@ function injectCartStyles() {
       bottom:18px;
       z-index:2000;
       border:none;
-      background:#EBBBA8;
-      color:#262626;
+      background:var(--studio-button-fill,#EBBBA8);
+      color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
       padding:13px 18px;
       font-family:Inter,sans-serif;
@@ -344,19 +344,10 @@ function injectCartStyles() {
       cursor:pointer;
       display:flex;
       align-items:center;
-      gap:8px;
+      gap:0.3em;
     }
     .techniq-cart-count{
-      min-width:22px;
-      height:22px;
-      border-radius:999px;
-      background:#262626;
-      color:#fff;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      font-size:12px;
-      padding:0 6px;
+      font-variant-numeric:tabular-nums;
     }
       .techniq-cart-panel{
       position:fixed;
@@ -479,8 +470,8 @@ function injectCartStyles() {
     .techniq-checkout{
       width:100%;
       border:none;
-      background:#EBBBA8;
-      color:#262626;
+      background:var(--studio-button-fill,#EBBBA8);
+      color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
       padding:14px 18px;
       cursor:pointer;
@@ -548,7 +539,7 @@ function injectCartUI() {
     "beforeend",
     `
     <button class="techniq-cart-fab" id="techniqCartFab" type="button">
-      Cart <span class="techniq-cart-count" id="techniqCartCount">0</span>
+      Cart <span class="techniq-cart-count" id="techniqCartCount">(0)</span>
     </button>
 
     <aside class="techniq-cart-panel" id="techniqCartPanel" aria-hidden="true">
@@ -629,7 +620,7 @@ function updateCartUI() {
   if (shippingEl) shippingEl.textContent = money(estimatedShipping(cart));
   if (taxEl) taxEl.textContent = money(estimatedTax(cart));
   if (grandEl) grandEl.textContent = money(estimatedFinalTotal(cart));
-  if (countEl) countEl.textContent = cartCount(cart);
+  if (countEl) countEl.textContent = `(${cartCount(cart)})`;
 
   if (!itemsEl) return;
 

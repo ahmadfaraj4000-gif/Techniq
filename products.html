@@ -48,11 +48,7 @@
       margin:0;
       font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color:var(--ink);
-      background:
-        radial-gradient(1200px 600px at 10% 0%, rgba(188,192,214,.55), transparent 60%),
-        radial-gradient(900px 600px at 90% 10%, rgba(235,187,168,.45), transparent 55%),
-        radial-gradient(800px 500px at 50% 100%, rgba(200,225,207,.38), transparent 55%),
-        #fff;
+      background: #fff;
       min-height:100vh;
     }
 
@@ -160,92 +156,7 @@
 }
 
 /* ── HAMBURGER ── */
-.hamburger {
-  flex-shrink: 0;
-  display: none;
-  margin-left: auto;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  z-index: 200;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-}
 
-.hamburger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: #2f2f2f;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-.hamburger.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.mobile-menu {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255,255,255,0.97);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 150;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 40px 32px;
-}
-
-.mobile-menu.open {
-  display: flex;
-}
-
-.mobile-menu a {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  font-weight: 400;
-  color: #2f2f2f;
-  text-decoration: none;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(0,0,0,0.07);
-  width: 100%;
-  text-align: center;
-  transition: color 0.2s ease;
-}
-
-.mobile-menu a:hover {
-  color: #9f7e6b;
-}
-
-.mobile-menu .mobile-book {
-  margin-top: 10px;
-  background: #EBBBA8;
-  border-radius: 30px;
-  padding: 14px 36px;
-  font-size: 1rem;
-  border-bottom: none;
-  font-family: 'Inter', sans-serif;
-}
 
 /* ── MOBILE ── */
 @media (max-width: 700px) {
@@ -282,12 +193,6 @@
   .nav-center {
     display: none;
   }
-
-  .hamburger {
-    display: flex;
-    flex-shrink: 0;
-    margin-left: 8px;
-  }
 }
 
 .btn-primary,
@@ -312,7 +217,7 @@
 .btn-primary {
   position:relative;
   overflow:hidden;
-  background:linear-gradient(180deg,#f7d7ca 0%,#EBBBA8 48%,#dfa58f 100%);
+  background: #EBBBA8;
   color: #2f2f2f;
   border:1px solid rgba(151,91,68,.18);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.82),inset 0 -1px 0 rgba(121,71,54,.12),0 10px 24px rgba(143,91,72,.2);
@@ -320,20 +225,20 @@
 }
 
 .btn-primary:hover {
-  background:linear-gradient(180deg,#fbe4da 0%,#efc2b0 48%,#dda088 100%);
+  background: #efc2b0;
   transform: translateY(-2px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 30px rgba(143,91,72,.26);
 }
 
 .btn-secondary {
-  background:linear-gradient(180deg,#e4f1e8 0%,#C8E1CF 52%,#b7d2bf 100%);
+  background: #C8E1CF;
   color: #2f2f2f;
   border:1px solid rgba(76,120,89,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 20px rgba(75,108,86,.14);
 }
 
 .btn-secondary:hover {
-  background:linear-gradient(180deg,#edf7f0 0%,#d0e8d6 52%,#b9d5c1 100%);
+  background: #d0e8d6;
   transform: translateY(-2px);
   box-shadow:inset 0 1px 0 #fff,0 12px 26px rgba(75,108,86,.2);
 }
@@ -424,9 +329,7 @@
       padding:18px 20px 14px;
       overflow:hidden;
       border-bottom:1px solid rgba(0,0,0,.05);
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255,255,255,.98) 0 32%, rgba(255,255,255,.45) 68%),
-        linear-gradient(135deg, rgba(188,192,214,.18), rgba(235,187,168,.15));
+      background: #f5f1ee;
     }
     .img-area img{
       display:block;
@@ -447,10 +350,7 @@
       height:110px;
       border-radius:16px;
       border:1px dashed rgba(0,0,0,0.12);
-      background:
-        radial-gradient(600px 240px at 20% 0%, rgba(188,198,215,.35), transparent 60%),
-        radial-gradient(460px 260px at 90% 10%, rgba(235,187,168,.35), transparent 60%),
-        rgba(255,255,255,.6);
+      background: rgba(255,255,255,.6);
     }
 
     .card-body{
@@ -520,7 +420,7 @@
       padding:9px 20px;
       border-radius:999px;
       border:1px solid rgba(151,91,68,.18);
-      background:linear-gradient(180deg,#f9e1d7 0%,#EBBBA8 48%,#dca087 100%);
+      background: #EBBBA8;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(121,71,54,.14),0 9px 20px rgba(143,91,72,.2);
       color:#6b4f3a;
       font:700 13px Inter, sans-serif;
@@ -739,43 +639,28 @@
 </script>
 <link rel="stylesheet" href="assets/techniq-select.css?v=2"><script defer src="assets/techniq-select.js?v=1"></script>
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
 </head>
 <body>
+<!-- shared header -->
+<header class="studio-header"><div class="studio-bar">
+<a class="studio-brand" href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"><span>Techniq Skin &amp; Beauty</span></a>
+<nav class="studio-nav" aria-label="Main navigation"><a href="about.html">About</a>
+<a href="products.html" aria-current="page">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a></nav>
+<div class="studio-controls"><a class="studio-social" href="https://www.instagram.com/techniqskinandbeauty" target="_blank" rel="noopener noreferrer" aria-label="Techniq Skin &amp; Beauty on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="studio-book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a>
+<button class="studio-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="studio-menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<!-- end shared header -->
 <!-- ══ MOBILE MENU ══ -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="products.html">Products</a>
-  <a href="Packages.html">Packages</a>
-  <a href="consultation.html">Consultations</a>
-  <a href="newsletter.html">Newsletter</a>
-  <a href="intake-consent.html">Intake Form</a>
-  <a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services" class="mobile-book">Book Now</a>
-</div>
+
 
 <!-- ══ NAV ══ -->
-<header class="header">
-  <div class="nav">
-   <a href="index.html" class="brand">
-  <img src="images/techniq-of.png" alt="Techniq Skin & Beauty">
-  <span class="nav-brand-text">Techniq Skin &amp; Beauty</span>
-    </a>
 
-    <div class="nav-center">
-      <a href="about.html" class="nav-link">About</a>
-      <a href="products.html" class="nav-link">Products</a>
-      <a href="Packages.html" class="nav-link">Packages</a>
-      <a href="consultation.html" class="nav-link">Consultations</a>
-      <a href="newsletter.html" class="nav-link">Newsletter</a>
-      <a href="intake-consent.html" class="nav-link">Intake Form</a>
-      <a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services" class="btn-primary">Book Now</a>
-    </div>
-
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
 <button id="filterToggle" type="button" hidden aria-hidden="true" tabindex="-1"></button>
 
 
@@ -878,72 +763,37 @@
     })();
   </script>
 
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileMenu.classList.toggle('open');
-      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
-    });
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
-    });
-  }
-</script>
+
 
 <!-- ══ FOOTER ══ -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-col">
-      <h4>Techniq Skin &amp; Beauty</h4>
-      <p>49 Tolland Turnpike Suite 202</p>
-      <p>Manchester, CT 06042</p>
-      <a href="tel:8602304411" style="margin-top:8px;">860-230-4411</a>
-     <a href="mailto:techniqskinandbeautyllc@gmail.com">techniqskinandbeautyllc@gmail.com</a>
-    </div>
-    <div class="footer-col">
-      <h4>Hours</h4>
-      <p>Hours vary weekly.</p>
-      <p>Check the booking calendar for current availability.</p>
-      <a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services" style="margin-top:8px;color:#9f7e6b;">View Availability →</a>
-    </div>
-    <div class="footer-col">
-      <h4>Explore</h4>
-      <a href="Packages.html">Packages &amp; Bundles</a>
-      <a href="products.html">Shop Products</a>
-      <a href="about.html">About Shaniqua</a>
-      <a href="policies.html">Policies</a>
-      <a href="/skincare-manchester-ct.html">Skincare Manchester CT</a>
-      <a href="/facials-manchester-vernon-ct.html">Facials Manchester &amp; Vernon</a>
-      <a href="newsletter.html">Newsletter</a>
-      <a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book an Appointment</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Techniq Skin & Beauty LLC · Manchester, CT</span>
 
-    <a href="https://www.instagram.com/techniqskinandbeauty?igsh=MWFoOW8yZzMzajhuZw==" target="_blank" rel="noopener noreferrer" class="footer-insta">
-      <!-- svg stays the same -->
-    </a>
-   <span>
-      Powered by 
-      <a href="https://reimagebs.com" target="_blank" class="reimage-link">
-        RE IMAGE BUSINESS SOLUTIONS
-      </a>
-    </span>
 
-    <span>Serving Vernon, Manchester, Rockville & Tolland County</span>
-
-   
-  </div>
-  <div class="footer-legal" style="max-width:1100px;margin:22px auto 0;padding-top:18px;border-top:1px solid rgba(0,0,0,.1);display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12px;"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookie-policy.html">Cookie Policy</a><a href="accessibility.html">Accessibility</a></div>
-</footer>
-
+<!-- shared footer -->
+<footer class="studio-footer"><div class="studio-footer-inner">
+<div class="studio-groups"><details open><summary>Visit the studio</summary><div><p>49 Tolland Turnpike Suite 202<br>Manchester, CT 06042</p>
+<a href="tel:8602304411">860-230-4411</a><a href="mailto:techniqskinandbeautyllc@gmail.com">techniqskinandbeautyllc@gmail.com</a>
+<p>Hours vary weekly.</p><a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">View availability</a></div></details>
+<details open><summary>Explore</summary><div><a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a>
+<a href="landing-page.html">Studio quick links</a></div></details>
+<details open><summary>Service guides</summary><div><a href="skincare-manchester-ct.html">Skincare in Manchester, CT</a>
+<a href="facials-manchester-vernon-ct.html">Facials in Manchester &amp; Vernon</a>
+<a href="acne-facial-vernon-ct.html">Acne facials in Vernon, CT</a>
+<a href="acne-corrective-vernon-ct.html">Acne &amp; corrective skincare in Vernon</a>
+<a href="brazilian-wax-manchester-ct.html">Brazilian waxing near Manchester, CT</a></div></details>
+<details open><summary>Legal &amp; privacy</summary><div><a href="policies.html">Booking &amp; shop policies</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="terms.html">Terms</a>
+<a href="cookie-policy.html">Cookie policy</a>
+<a href="accessibility.html">Accessibility</a>
+<a href="cookie-policy.html#settings">Cookie settings</a></div></details></div>
+<div class="studio-closing"><div class="studio-owner"><a href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"></a><span>© <span data-year>2026</span> Techniq Skin &amp; Beauty LLC</span></div>
+<span class="studio-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></span></div>
+</div></footer>
+<!-- end shared footer -->
 </body>
 </html>

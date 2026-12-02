@@ -15,15 +15,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    *{box-sizing:border-box} body{margin:0;color:#2f2f2f;font-family:Inter,sans-serif;line-height:1.7;background:radial-gradient(900px 550px at 10% 0,rgba(188,192,214,.4),transparent 62%),radial-gradient(800px 500px at 95% 10%,rgba(235,187,168,.32),transparent 58%),#fff}
-    header{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(0,0,0,.07);padding:16px 24px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)} nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:500 1.18rem 'Playfair Display',serif;color:#2f2f2f;text-decoration:none;white-space:nowrap}.links{display:flex;gap:28px;align-items:center}.links a{color:#444;text-decoration:none;font-size:14px;white-space:nowrap}.book{padding:11px 21px;border-radius:999px;background:linear-gradient(180deg,#f8ddd2 0%,#EBBBA8 48%,#dfa58f 100%);border:1px solid rgba(151,91,68,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(121,71,54,.12),0 10px 24px rgba(143,91,72,.2);text-shadow:0 1px 0 rgba(255,255,255,.45);transition:.22s ease}.book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(143,91,72,.26)}
-    main{max-width:1100px;margin:auto;padding:72px 24px}.hero{display:grid;grid-template-columns:minmax(280px,.85fr) 1.15fr;gap:64px;align-items:center}.photo{min-height:580px;border-radius:30px;overflow:hidden;background:#eee;box-shadow:0 24px 60px rgba(0,0,0,.12)}.photo img{width:100%;height:100%;min-height:580px;object-fit:cover;object-position:center 15%;display:block}.eyebrow{color:#9f7e6b;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}h1,h2{font-family:'Playfair Display',serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.6rem,5vw,4.5rem);margin:14px 0 22px}h2{font-size:2rem}.lead{font-size:18px;color:#555}.specialty{font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.4;color:#76574a;border-left:3px solid #EBBBA8;padding-left:18px;margin:24px 0}.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}.proof div{background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:18px}.proof strong{display:block;font-size:14px}.proof span{font-size:12px;color:#777}.values{margin-top:80px;padding:48px;border-radius:28px;background:rgba(255,255,255,.75);box-shadow:0 16px 40px rgba(0,0,0,.07)}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.cta{margin-top:48px;text-align:center}.cta a{display:inline-block;color:#2f2f2f;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:500;background:linear-gradient(180deg,#f8ddd2 0%,#EBBBA8 48%,#dfa58f 100%);border:1px solid rgba(151,91,68,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(143,91,72,.22);transition:.22s ease}.cta a:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(143,91,72,.28)}.trust{font-size:12px;color:#777;margin-top:12px}footer{border-top:1px solid rgba(0,0,0,.08);padding:36px 24px;text-align:center;color:#777;font-size:13px}footer a{color:#6c5b51}
+    *{box-sizing:border-box} body{margin:0;color:#2f2f2f;font-family:Inter,sans-serif;line-height:1.7;background: #fff}
+    header{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(0,0,0,.07);padding:16px 24px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)} nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:500 1.18rem 'Playfair Display',serif;color:#2f2f2f;text-decoration:none;white-space:nowrap}.links{display:flex;gap:28px;align-items:center}.links a{color:#444;text-decoration:none;font-size:14px;white-space:nowrap}.book{padding:11px 21px;border-radius:999px;background: #EBBBA8;border:1px solid rgba(151,91,68,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(121,71,54,.12),0 10px 24px rgba(143,91,72,.2);text-shadow:0 1px 0 rgba(255,255,255,.45);transition:.22s ease}.book:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(143,91,72,.26)}
+    main{max-width:1100px;margin:auto;padding:72px 24px}.hero{display:grid;grid-template-columns:minmax(280px,.85fr) 1.15fr;gap:64px;align-items:center}.photo{min-height:580px;border-radius:30px;overflow:hidden;background:#eee;box-shadow:0 24px 60px rgba(0,0,0,.12)}.photo img{width:100%;height:100%;min-height:580px;object-fit:cover;object-position:center 15%;display:block}.eyebrow{color:#9f7e6b;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}h1,h2{font-family:'Playfair Display',serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.6rem,5vw,4.5rem);margin:14px 0 22px}h2{font-size:2rem}.lead{font-size:18px;color:#555}.specialty{font-family:'Playfair Display',serif;font-size:1.55rem;line-height:1.4;color:#76574a;border-left:3px solid #EBBBA8;padding-left:18px;margin:24px 0}.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}.proof div{background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:18px}.proof strong{display:block;font-size:14px}.proof span{font-size:12px;color:#777}.values{margin-top:80px;padding:48px;border-radius:28px;background:rgba(255,255,255,.75);box-shadow:0 16px 40px rgba(0,0,0,.07)}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.cta{margin-top:48px;text-align:center}.cta a{display:inline-block;color:#2f2f2f;text-decoration:none;padding:13px 24px;border-radius:999px;font-weight:500;background: #EBBBA8;border:1px solid rgba(151,91,68,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(143,91,72,.22);transition:.22s ease}.cta a:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(143,91,72,.28)}.trust{font-size:12px;color:#777;margin-top:12px}footer{border-top:1px solid rgba(0,0,0,.08);padding:36px 24px;text-align:center;color:#777;font-size:13px}footer a{color:#6c5b51}
     @media(max-width:760px){.links a:not(.book):not([href="consultation.html"]){display:none}.links{gap:12px}.links a[href="consultation.html"]{font-size:12px}.hero{grid-template-columns:1fr;gap:32px}.photo,.photo img{min-height:430px}.proof,.values-grid{grid-template-columns:1fr}.values{padding:30px 24px}main{padding-top:38px}}
   </style>
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
 </head>
 <body>
-<header><nav><a class="brand" href="index.html">Techniq Skin &amp; Beauty</a><div class="links"><a href="about.html">About</a><a href="products.html">Products</a><a href="Packages.html">Packages</a><a href="consultation.html">Consultations</a><a href="newsletter.html">Newsletter</a><a href="intake-consent.html">Intake Form</a><a class="book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a></div></nav></header>
+<!-- shared header -->
+<header class="studio-header"><div class="studio-bar">
+<a class="studio-brand" href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"><span>Techniq Skin &amp; Beauty</span></a>
+<nav class="studio-nav" aria-label="Main navigation"><a href="about.html" aria-current="page">About</a>
+<a href="products.html">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a></nav>
+<div class="studio-controls"><a class="studio-social" href="https://www.instagram.com/techniqskinandbeauty" target="_blank" rel="noopener noreferrer" aria-label="Techniq Skin &amp; Beauty on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="studio-book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a>
+<button class="studio-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="studio-menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<!-- end shared header -->
+
 <main>
   <section class="hero">
     <div class="photo"><img src="shaniqua.PNG" alt="Shaniqua Faraj, licensed esthetician at Techniq Skin and Beauty in Manchester Connecticut"></div>
@@ -34,6 +49,33 @@
   <section class="values"><span class="eyebrow">The Techniq approach</span><h2>Care built around clarity, consistency, and confidence.</h2><div class="values-grid"><div><h3>Listen first</h3><p>Your concerns, routine, sensitivities, and goals guide the appointment.</p></div><div><h3>Treat thoughtfully</h3><p>Services are adjusted to your skin instead of following a fixed formula.</p></div><div><h3>Teach for home</h3><p>You leave with clear guidance for supporting your skin between visits.</p></div></div></section>
   <div class="cta"><h2>Ready to begin?</h2><p>View current services and real-time appointment availability.</p><a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book securely through Square</a><div class="trust">Professional skincare guidance · 24-hour cancellation policy</div></div>
 </main>
-<footer>Techniq Skin &amp; Beauty LLC · 49 Tolland Turnpike Suite 202 · Manchester, CT 06042 · <a href="tel:8602304411">860-230-4411</a><br><a href="policies.html">Policies</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookie-policy.html">Cookie Policy</a> · <a href="accessibility.html">Accessibility</a></footer>
+
+<!-- shared footer -->
+<footer class="studio-footer"><div class="studio-footer-inner">
+<div class="studio-groups"><details open><summary>Visit the studio</summary><div><p>49 Tolland Turnpike Suite 202<br>Manchester, CT 06042</p>
+<a href="tel:8602304411">860-230-4411</a><a href="mailto:techniqskinandbeautyllc@gmail.com">techniqskinandbeautyllc@gmail.com</a>
+<p>Hours vary weekly.</p><a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">View availability</a></div></details>
+<details open><summary>Explore</summary><div><a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a>
+<a href="landing-page.html">Studio quick links</a></div></details>
+<details open><summary>Service guides</summary><div><a href="skincare-manchester-ct.html">Skincare in Manchester, CT</a>
+<a href="facials-manchester-vernon-ct.html">Facials in Manchester &amp; Vernon</a>
+<a href="acne-facial-vernon-ct.html">Acne facials in Vernon, CT</a>
+<a href="acne-corrective-vernon-ct.html">Acne &amp; corrective skincare in Vernon</a>
+<a href="brazilian-wax-manchester-ct.html">Brazilian waxing near Manchester, CT</a></div></details>
+<details open><summary>Legal &amp; privacy</summary><div><a href="policies.html">Booking &amp; shop policies</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="terms.html">Terms</a>
+<a href="cookie-policy.html">Cookie policy</a>
+<a href="accessibility.html">Accessibility</a>
+<a href="cookie-policy.html#settings">Cookie settings</a></div></details></div>
+<div class="studio-closing"><div class="studio-owner"><a href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"></a><span>© <span data-year>2026</span> Techniq Skin &amp; Beauty LLC</span></div>
+<span class="studio-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></span></div>
+</div></footer>
+<!-- end shared footer -->
 </body>
 </html>

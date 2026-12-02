@@ -57,11 +57,7 @@ body{
   margin:0;
   font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color:var(--ink);
-  background:
-    radial-gradient(1200px 600px at 10% 0%, rgba(188,192,214,.42), transparent 60%),
-    radial-gradient(900px 600px at 90% 10%, rgba(235,187,168,.32), transparent 55%),
-    radial-gradient(800px 500px at 50% 100%, rgba(200,225,207,.22), transparent 55%),
-    #fff;
+  background: #fff;
   min-height:100vh;
 }
 a{color:var(--accent);font-weight:600;text-decoration:none}
@@ -126,9 +122,7 @@ p,li{
 .cta-card{
   padding:30px;
   margin-top:36px;
-  background:
-    radial-gradient(600px 240px at 20% 0%, rgba(235,187,168,.26), transparent 60%),
-    rgba(255,255,255,.86);
+  background: rgba(255,255,255,.86);
 }
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn{
@@ -143,8 +137,8 @@ p,li{
 }
 .btn{border:1px solid rgba(151,91,68,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 10px 24px rgba(143,91,72,.2);transition:.2s ease;text-shadow:0 1px 0 rgba(255,255,255,.45)}
 .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 15px 30px rgba(120,76,60,.26)}
-.btn-primary{background:linear-gradient(180deg,#f9e1d7,var(--peach) 48%,#dca087);color:var(--ink)}
-.btn-secondary{background:linear-gradient(180deg,#e9f5ec,var(--mint) 52%,#b4cfbc);color:var(--ink)}
+.btn-primary{background: #dca087;color:var(--ink)}
+.btn-secondary{background: #b4cfbc;color:var(--ink)}
 .related{
   margin-top:34px;
   padding-top:24px;
@@ -166,8 +160,23 @@ p,li{
 </style>
 
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
+<link rel="stylesheet" href="assets/studio.css">
+<script defer src="assets/studio.js"></script>
 </head>
 <body>
+<!-- shared header -->
+<header class="studio-header"><div class="studio-bar">
+<a class="studio-brand" href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"><span>Techniq Skin &amp; Beauty</span></a>
+<nav class="studio-nav" aria-label="Main navigation"><a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a></nav>
+<div class="studio-controls"><a class="studio-social" href="https://www.instagram.com/techniqskinandbeauty" target="_blank" rel="noopener noreferrer" aria-label="Techniq Skin &amp; Beauty on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="studio-book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a>
+<button class="studio-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="studio-menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<!-- end shared header -->
 
 <main class="page">
   <section class="hero-card">
@@ -208,15 +217,35 @@ p,li{
     </div>
   </section>
 
-  <nav class="related" aria-label="Related services">
-    <a href="/skincare-manchester-ct.html">Skincare Manchester CT</a>
-    <a href="/facials-manchester-vernon-ct.html">Facials Manchester & Vernon</a>
-    <a href="/acne-corrective-vernon-ct.html">Acne Facial Vernon CT</a>
-    <a href="/Packages.html">Packages</a>
-    <a href="/products.html">Products</a>
-    <a href="/">Back to Homepage</a>
-  </nav>
+  
 </main>
 
+<!-- shared footer -->
+<footer class="studio-footer"><div class="studio-footer-inner">
+<div class="studio-groups"><details open><summary>Visit the studio</summary><div><p>49 Tolland Turnpike Suite 202<br>Manchester, CT 06042</p>
+<a href="tel:8602304411">860-230-4411</a><a href="mailto:techniqskinandbeautyllc@gmail.com">techniqskinandbeautyllc@gmail.com</a>
+<p>Hours vary weekly.</p><a href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">View availability</a></div></details>
+<details open><summary>Explore</summary><div><a href="about.html">About</a>
+<a href="products.html">Products</a>
+<a href="Packages.html">Packages</a>
+<a href="consultation.html">Consultations</a>
+<a href="newsletter.html">Newsletter</a>
+<a href="intake-consent.html">Intake Form</a>
+<a href="landing-page.html">Studio quick links</a></div></details>
+<details open><summary>Service guides</summary><div><a href="skincare-manchester-ct.html">Skincare in Manchester, CT</a>
+<a href="facials-manchester-vernon-ct.html">Facials in Manchester &amp; Vernon</a>
+<a href="acne-facial-vernon-ct.html">Acne facials in Vernon, CT</a>
+<a href="acne-corrective-vernon-ct.html">Acne &amp; corrective skincare in Vernon</a>
+<a href="brazilian-wax-manchester-ct.html">Brazilian waxing near Manchester, CT</a></div></details>
+<details open><summary>Legal &amp; privacy</summary><div><a href="policies.html">Booking &amp; shop policies</a>
+<a href="privacy.html">Privacy policy</a>
+<a href="terms.html">Terms</a>
+<a href="cookie-policy.html">Cookie policy</a>
+<a href="accessibility.html">Accessibility</a>
+<a href="cookie-policy.html#settings">Cookie settings</a></div></details></div>
+<div class="studio-closing"><div class="studio-owner"><a href="index.html"><img src="images/techniq-of.png" width="44" height="44" alt="Techniq Skin &amp; Beauty home"></a><span>© <span data-year>2026</span> Techniq Skin &amp; Beauty LLC</span></div>
+<span class="studio-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></span></div>
+</div></footer>
+<!-- end shared footer -->
 </body>
 </html>

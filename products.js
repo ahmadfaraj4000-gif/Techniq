@@ -785,20 +785,10 @@ function renderProductsPage() {
   filtered.forEach((p) => {
     const card = document.createElement("article");
     card.className = "card";
-    card.tabIndex = 0;
-
-    card.addEventListener("click", () => {
-      window.location.href = `product.html?id=${encodeURIComponent(p.id)}`;
-    });
-
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        window.location.href = `product.html?id=${encodeURIComponent(p.id)}`;
-      }
-    });
-
-    const imgArea = document.createElement("div");
+    const productUrl = `product.html?id=${encodeURIComponent(p.id)}`;
+    const imgArea = document.createElement("a");
+    imgArea.href = productUrl;
+    imgArea.setAttribute("aria-label", p.name);
     imgArea.className = "img-area";
 
     if (p.image) {
@@ -818,27 +808,26 @@ function renderProductsPage() {
 
     const title = document.createElement("h3");
     title.className = "title";
-    title.textContent = p.name;
+    const link = document.createElement("a");
+    link.href = productUrl;
+    link.textContent = p.name;
+    title.appendChild(link);
 
     const price = document.createElement("p");
     price.className = "price";
-    const mp = minPrice(p);
-    price.textContent = mp === null ? "" : p.variants.length > 1 ? `From ${money(mp)}` : money(mp);
+    price.textContent = money(p.variants[0].price);
 
-    const best = document.createElement("p");
+    const category = document.createElement("p");
+    category.className = "product-kind";
+    category.textContent = p.productType.join(" · ");
+
+    const best = document.createElement("details");
     best.className = "bestfor";
-    best.innerHTML = `<strong>Best for:</strong> ${bestForLine(p)}`;
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-
-    const tagList = [...new Set([...(p.productType || []).slice(0, 1), ...(p.concerns || []).slice(0, 1)])];
-    tagList.forEach((t) => {
-      const pill = document.createElement("span");
-      pill.className = "tag";
-      pill.textContent = t;
-      tags.appendChild(pill);
-    });
+    const summary = document.createElement("summary");
+    summary.textContent = "Best for";
+    const guidance = document.createElement("p");
+    guidance.textContent = bestForLine(p);
+    best.append(summary, guidance);
 
     const actions = document.createElement("div");
     actions.className = "card-actions";
@@ -853,7 +842,7 @@ function renderProductsPage() {
       p.variants.forEach((variant, index) => {
         const option = document.createElement("option");
         option.value = String(index);
-        option.textContent = `${variant.name} — ${money(variant.price)}`;
+        option.textContent = variant.name;
         variantSelect.appendChild(option);
       });
 
@@ -864,7 +853,10 @@ function renderProductsPage() {
         selectedVariantIndex = Number(variantSelect.value);
         price.textContent = money(p.variants[selectedVariantIndex].price);
       });
-      actions.appendChild(variantSelect);
+      const sizeLabel = document.createElement("label");
+      sizeLabel.className = "size-row";
+      sizeLabel.append("Size", variantSelect);
+      actions.appendChild(sizeLabel);
     }
 
     const addButton = document.createElement("button");
@@ -879,10 +871,10 @@ function renderProductsPage() {
     addButton.addEventListener("keydown", (event) => event.stopPropagation());
     actions.appendChild(addButton);
 
+    body.appendChild(category);
     body.appendChild(title);
     body.appendChild(price);
     body.appendChild(best);
-    body.appendChild(tags);
     body.appendChild(actions);
 
     card.appendChild(imgArea);

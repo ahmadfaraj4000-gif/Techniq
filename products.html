@@ -452,6 +452,29 @@
     .card-add-button:hover,
     .card-add-button:active{color:#6b4f3a}
 
+    .filter-inline-btn,.clear-btn,.icon-btn {
+      color:var(--studio-brown);
+      font-family:inherit;
+      min-height:44px;
+    }
+    .card {cursor:default}
+    .card .title a {color:inherit;text-decoration:none}
+    .card .title a:hover {text-decoration:underline}
+    .card-body {padding:20px;gap:9px}
+    .product-kind {margin:0;color:#745e52;font:500 12px/1.4 Inter,sans-serif}
+    .bestfor summary {cursor:pointer;color:#66564d;padding:6px 0}
+    .bestfor p {margin:2px 0 6px;line-height:1.55}
+    .card-actions {min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+    .size-row {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:#62544d}
+    .size-row select {min-width:0;height:44px;padding:5px 6px}
+    .card-actions .card-add-button {width:100%;font-weight:600}
+    @media(max-width:640px){
+      .grid{gap:14px 10px}
+      .grid .card-body{padding:14px clamp(10px,3vw,16px);gap:8px}
+      .grid .img-area{aspect-ratio:1.15}
+      .grid .card-actions{padding-top:8px}
+    }
+
     /* Filter drawer (RIGHT) */
     .drawer{
       position:fixed;
@@ -652,7 +675,7 @@
   "areaServed": ["Vernon, CT", "Manchester, CT", "Rockville, CT"]
 }
 </script>
-<link rel="stylesheet" href="assets/techniq-select.css?v=2"><script defer src="assets/techniq-select.js?v=1"></script>
+
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=567736564d">
 <script defer src="assets/studio.js"></script>
@@ -676,7 +699,7 @@
 
 <!-- ══ NAV ══ -->
 
-<button id="filterToggle" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+
 
 
 <main class="wrap">
@@ -688,7 +711,7 @@
 <div class="meta-row">
 <div class="count" id="resultCount">Showing products</div>
 <div class="meta-actions">
-<button class="filter-inline-btn" id="filterToggleInline" type="button">Filter</button>
+<button class="filter-inline-btn" id="filterToggle" aria-controls="filterDrawer" type="button">Filter</button>
 <button class="clear-btn" id="clearFilters" type="button">Clear Filter</button>
 </div>
 </div>
@@ -719,64 +742,8 @@
 <div class="checks" id="productTypeFilters"></div>
 </div>
 </aside>
-<script src="products.js?v=d8f1dd08f3"></script>
-<script>
-    (function() {
-      const legacyFilterBtn = document.getElementById('filterToggle');
-      const inlineFilterBtn = document.getElementById('filterToggleInline');
-      const drawer = document.getElementById('filterDrawer');
-      const overlay = document.getElementById('overlay');
-      const closeDrawer = document.getElementById('closeDrawer');
+<script src="products.js?v=01af1dacd2"></script>
 
-      if (inlineFilterBtn) {
-        inlineFilterBtn.addEventListener('click', () => {
-          if (legacyFilterBtn) {
-            legacyFilterBtn.click();
-          } else if (drawer) {
-            drawer.classList.add('open');
-            if (overlay) overlay.classList.add('show');
-          }
-        });
-      }
-
-      if (closeDrawer && drawer) {
-        closeDrawer.addEventListener('click', () => {
-          drawer.classList.remove('open');
-          if (overlay) overlay.classList.remove('show');
-        });
-      }
-
-      if (overlay && drawer) {
-        overlay.addEventListener('click', () => {
-          drawer.classList.remove('open');
-          overlay.classList.remove('show');
-        });
-      }
-
-      const grid = document.getElementById('productsGrid');
-      if (!grid) return;
-
-      function enhanceCards() {
-        const cards = grid.querySelectorAll('.card');
-        cards.forEach((card) => {
-          if (card.querySelector('.card-cta')) return;
-          const body = card.querySelector('.card-body') || card;
-
-          const bestFor = body.querySelector('.bestfor');
-          if (bestFor) {
-            const txt = bestFor.textContent.trim();
-            if (!/^Best for:/i.test(txt)) {
-              bestFor.textContent = 'Best for: ' + txt;
-            }
-          }
-        });
-      }
-
-      const observer = new MutationObserver(enhanceCards);
-      observer.observe(grid, { childList: true, subtree: true });
-      enhanceCards();
-    })();
-  </script>
 
 
 

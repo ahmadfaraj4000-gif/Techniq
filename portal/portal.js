@@ -5,7 +5,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const safeUrl = s => { try { const u=new URL(s); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
 const localDateTime = s => { if(!s) return ''; const d=new Date(s); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16); };
 const fmt = s => s ? new Date(s).toLocaleString() : '—';
-let customers=[], visits=[], consults=[], availability=[], orders=[], events=[], notificationJobs=[], productPayments=[], promotions=[], progressNotes=[], settings=null, intakes=[], salesItems=[], calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), availabilityWeek=startOfWeek(new Date()), tab=location.hash==='#intakes'?'intakes':'dashboard', selected=null, editingPromotion=null, editingConsultation=null, formsUnavailable=false;
+let customers=[], visits=[], consults=[], availability=[], orders=[], events=[], notificationJobs=[], productPayments=[], promotions=[], progressNotes=[], settings=null, intakes=[], salesItems=[], calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1), availabilityWeek=startOfWeek(new Date()), tab=location.hash==='#intakes'?'intakes':'dashboard', selected=null, editingConsultation=null, formsUnavailable=false;
 const status = (s, bad=false) => { $('#status').textContent=s; $('#status').className=bad?'danger':/^(Loading|Saving|Publishing)/.test(s)?'tq-loading':'';$('#status').setAttribute('role',bad?'alert':'status'); };
 async function query(table, order='created_at',columns='*') { const {data,error}=await db.from(table).select(columns).order(order,{ascending:false}); if(error) throw new Error(`${table}: ${error.message}`); return data || []; }
 const pageSize=25,pages={},hasMore={},searchTerms={};let loadVersion=0;
@@ -32,6 +32,75 @@ function customerName(id){return customers.find(c=>c.id===id)?.name || consults.
 function closeDialog(){document.querySelector('#portal-dialog')?.remove()}
 function modalStatus(message){const el=$('#dialog-status');if(el)el.textContent=message;else status(message,true)}
 function showDialog(title,body){closeDialog();const d=document.createElement('dialog');d.id='portal-dialog';d.innerHTML=`<div class="dialog-header"><h2>${esc(title)}</h2><button type="button" class="dialog-close secondary" aria-label="Close">×</button></div><p id="dialog-status" role="alert"></p>${body}`;document.body.append(d);d.querySelector('.dialog-close').onclick=closeDialog;d.addEventListener('click',e=>{if(e.target===d)closeDialog()});d.addEventListener('close',()=>d.remove());d.showModal()}
+const shopUrl = 'https://techniqskinandbeauty.com/products.html';
+const homeUrl = 'https://techniqskinandbeauty.com/';
+const promotionTemplates = {
+  'Seasonal': ['A little seasonal self-care', 'Explore skincare', shopUrl],
+  'Product spotlight': ['A closer look at your skincare routine', 'Shop products', shopUrl],
+  'Holiday sale': ['Holiday offers from Techniq Skin & Beauty', 'Shop holiday offers', shopUrl],
+  'New arrival': ['Something new for your routine', 'Explore new arrivals', shopUrl],
+  'Client appreciation': ['Thank you for being part of Techniq', 'Visit Techniq', homeUrl],
+  'Custom email': ['A note from Shaniqua at Techniq Skin & Beauty', 'Visit our website', homeUrl]
+};
+
+let promotionView = 'campaign';
+
+function openPromo(draft, initialTemplate = 'Seasonal') {
+  const template = draft?.template ?? initialTemplate;
+  const names = [...new Set([...Object.keys(promotionTemplates), template])];
+  const [subject, label, link] = promotionTemplates[template] || promotionTemplates['Custom email'];
+  showDialog(draft ? 'Edit promotional email' : 'Create promotional email', `
+    <div class="promo-composer">
+      <form id="promo-form">
+        <label>Email template<select name="template">${names.map(name => `<option ${name === template ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
+        <label>Message body<textarea name="body" required placeholder="Write your message here…">${esc(draft?.body)}</textarea></label>
+        <details class="promo-settings"><summary>Subject and button settings</summary>
+          ${field('heading', 'Email subject and heading', draft?.heading ?? subject, 'text', true)}
+          ${field('button_text', 'Button text', draft?.button_text ?? label)}
+          ${field('button_url', 'Button link', draft?.button_url ?? link, 'url')}
+        </details>
+        <button>Save draft</button>
+      </form>
+      <section class="promo-preview"><h3>Live email preview</h3>
+        <p>Subject · <strong id="promo-subject"></strong></p>
+        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html"></iframe>
+      </section>
+    </div>`);
+  $('#portal-dialog').classList.add('promo-dialog');
+  const form = $('#promo-form');
+  const fields = form.elements;
+  const frame = $('.promo-preview iframe');
+  function preview() {
+    $('#promo-subject').textContent = fields.heading.value;
+    const doc = frame.contentDocument;
+    if (!doc?.getElementById('heading')) return;
+    doc.getElementById('heading').textContent = fields.heading.value;
+    doc.getElementById('body').textContent = fields.body.value || 'Your message will appear here.';
+    doc.getElementById('cta').textContent = fields.button_text.value;
+    doc.getElementById('action').hidden = !(fields.button_text.value && fields.button_url.value);
+  }
+  frame.onload = preview;
+  fields.template.onchange = () => {
+    const defaults = promotionTemplates[fields.template.value];
+    if (defaults) [fields.heading.value, fields.button_text.value, fields.button_url.value] = defaults;
+    preview();
+  };
+  form.oninput = preview;
+  form.addEventListener('invalid', event => {
+    if (event.target.closest('details')) event.target.closest('details').open = true;
+  }, true);
+  preview();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (!fields.body.value.trim()) return modalStatus('Enter a message.');
+    if (fields.button_url.value && !fields.button_url.value.startsWith('https://')) {
+      form.querySelector('details').open = true;
+      return modalStatus('Use an https link for the email button.');
+    }
+    if (await save('portal_promotions', Object.fromEntries(new FormData(form)), draft?.id)) closeDialog();
+  };
+}
+
 async function customerDialog(c){if(c){status('Loading client details…');try{const result=await db.rpc("portal_customer_details",{p_id:c.id});if(result.error)throw result.error;c=result.data.customer;c._details=result.data;status('');}catch(e){status(e.message,true);return}}const detail=c?._details;const intakesForCustomer=detail?.intakes||intakes,consultationsForCustomer=detail?.consultations||consults,visitsForCustomer=detail?.visits||visits,progressForCustomer=detail?.progress||progressNotes;const forms=c?intakesForCustomer.filter(i=>i.customer_id===c.id||(!i.customer_id&&i.email&&i.email.trim().toLowerCase()===(c.email||'').trim().toLowerCase())):[];showDialog(c?'Client details':'Add client',`<form id="customer-form">${field('name','Name',c?.name||'','text',true)}${field('email','Email',c?.email||'','email',true)}${field('phone','Phone',c?.phone||'')}<label class="check"><input type="checkbox" name="marketing_consent" ${c?.marketing_consent?'checked':''}> Client has opted in to promotional email</label><button>${c?'Save changes':'Add client'}</button></form>${c?`<hr><h3>Intake forms</h3>${formsUnavailable?'<p>Intake forms are unavailable.</p>':forms.map(f=>`<div class="intake-link-row"><span>Submitted ${esc(fmt(f.created_at))} · ${f.reviewed_at?'Reviewed':'Awaiting review'}</span><button type="button" class="secondary" data-customer-intake="${esc(f.id)}">View intake</button></div>`).join('')||'<p>No matching intake forms yet.</p>'}<h3>Consultations</h3>${consultationsForCustomer.filter(x=>x.customer_id===c.id).map(x=>`<div class="intake-link-row"><span>${esc(fmt(x.starts_at))} · ${esc(x.status)}</span><button type="button" class="secondary" data-client-consultation="${esc(x.id)}">View consultation</button></div>`).join('')||'<p>No consultations recorded.</p>'}<hr><h3>Visit history</h3>${visitsForCustomer.filter(v=>v.customer_id===c.id).map(v=>`<p><strong>${esc(v.visit_date)}</strong><br>${esc(v.notes)}</p>`).join('')||'<p>No visits recorded.</p>'}`:''}`);$('#customer-form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(await save('portal_customers',{name:f.get('name').trim(),email:f.get('email').trim().toLowerCase(),phone:f.get('phone').trim(),marketing_consent:f.has('marketing_consent'),updated_at:new Date().toISOString()},c?.id))closeDialog()};if(c)document.querySelectorAll('[data-customer-intake]').forEach(b=>b.onclick=()=>intakeDetails(intakesForCustomer.find(f=>f.id===b.dataset.customerIntake)));if(c)document.querySelectorAll('[data-client-consultation]').forEach(b=>b.onclick=()=>consultDetails(consultationsForCustomer.find(x=>x.id===b.dataset.clientConsultation)))}
 async function consultDialog(c){customers=await rows(db.from("portal_customers").select("id,name").order("name"));showDialog(c?'Edit consultation':'Add consultation',`<p class="muted">Add an appointment directly. Online bookings are confirmed when Square verifies payment.</p><form id="consult-form"><label>Client<select name="customer_id" required><option value="">Choose a client</option>${customers.map(x=>`<option value="${esc(x.id)}" ${c?.customer_id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${field('starts_at','Date and time',localDateTime(c?.starts_at),'datetime-local',true)}${field('meeting_url','Google Meet link',c?.meeting_url||'','url')}${area('focus','Areas of focus',c?.focus||'')}${area('current_products','Products in use',c?.current_products||'')}${area('notes','Consultation notes',c?.notes||'')}<button>${c?'Save changes':'Add consultation'}</button></form>`);$('#consult-form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),link=f.get('meeting_url').trim();if(link&&!safeUrl(link))return modalStatus('Enter an http or https meeting link.');if(await save('portal_consultations',{customer_id:f.get('customer_id'),starts_at:new Date(f.get('starts_at')).toISOString(),meeting_url:link,focus:f.get('focus'),current_products:f.get('current_products'),notes:f.get('notes')},c?.id))closeDialog()}}
 async function consultDetails(c){if(!c)return;status('Loading consultation…');try{const result=await db.rpc("portal_consultation_details",{p_id:c.id});if(result.error)throw result.error;c=result.data.consultation;progressNotes=result.data.progress;status('');}catch(e){status(e.message,true);return}showDialog('Consultation details',`<div class="detail-list"><p><strong>Client</strong><br>${esc(customerName(c.customer_id))}</p><p><strong>Date and time</strong><br>${esc(fmt(c.starts_at))}</p><p><strong>Google Meet</strong><br>${safeUrl(c.meeting_url)?`<a href="${esc(safeUrl(c.meeting_url))}" target="_blank" rel="noopener noreferrer">Open meeting link</a>`:esc(c.calendar_sync_error||'Google Meet link is being generated. Reopen these details shortly.')}</p><p><strong>Areas of focus</strong><br><span class="preserve">${esc(c.focus||'Not recorded.')}</span></p><p><strong>Products in use</strong><br><span class="preserve">${esc(c.current_products||'Not recorded.')}</span></p><p><strong>Consultation notes</strong><br><span class="preserve">${esc(c.notes||'No notes added.')}</span></p><label>Status<select id="consult-status">${['scheduled','completed','cancelled'].map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}</select></label></div><hr><h3>Client progress</h3>${progressNotes.filter(n=>n.consultation_id===c.id).map(n=>`<div class="progress-entry"><strong>${esc(fmt(n.created_at))}</strong><p class="preserve">${esc(n.notes)}</p></div>`).join('')||'<p>No progress notes yet.</p>'}${c.customer_id?`<form id="progress-form">${area('notes','Add progress note')}<button type="submit">Save progress note</button></form>`:'<p>Assign a client before adding a progress note.</p>'}<div class="dialog-actions"><button id="edit-consult">Edit consultation</button></div>`);if(c.customer_id)$('#progress-form').onsubmit=async e=>{e.preventDefault();const notes=new FormData(e.target).get('notes').trim();if(!notes)return modalStatus('Enter a progress note.');if(await save('consultation_progress',{consultation_id:c.id,customer_id:c.customer_id,notes})){await consultDetails(c)}};$('#edit-consult').onclick=()=>consultDialog(c);$('#consult-status').onchange=async e=>{if(await save('portal_consultations',{status:e.target.value},c.id))closeDialog()}}
@@ -78,14 +147,63 @@ function render(){
   salesItems.filter(x=>paid.has(x.square_order_id)).forEach(x=>{counts[x.product_name]=(counts[x.product_name]||0)+Number(x.quantity||0)});const top=(salesSummary.top||[]).map(x=>[x.product_name,x.quantity]);
   content.innerHTML=`<div class="section-actions"><a class="topbar-link" href="../products.html">View storefront</a></div><div class="sales-metrics"><div class="card metric"><span>This month</span><strong>${esc(money(salesSummary.current))}</strong><small>${salesSummary.current_count} payments</small></div><div class="card metric"><span>Last month</span><strong>${esc(money(salesSummary.previous))}</strong><small>${salesSummary.previous_count} payments</small></div><div class="card metric"><span>Recorded sales</span><strong>${esc(money(salesSummary.total))}</strong><small>${salesSummary.count} payments</small></div></div><div class="sales-layout"><div class="card"><h2>Top products</h2><p class="muted">Units sold in recorded paid online orders.</p>${top.length?`<table><thead><tr><th>Product</th><th>Units sold</th></tr></thead><tbody>${top.map(([name,n])=>`<tr><td>${esc(name)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`:'<p>No product-level sales have been recorded yet.</p>'}</div><div class="card"><h2>Recent payments</h2>${productPayments.length?`<table><thead><tr><th>Date</th><th>Amount</th></tr></thead><tbody>${productPayments.slice(0,10).map(p=>`<tr><td>${esc(fmt(p.paid_at))}</td><td>${esc(money(Number(p.amount_cents||0)))}</td></tr>`).join('')}</tbody></table>`:'<p>No online payments recorded yet.</p>'}</div></div><p class="muted">Totals include shipping and tax. Product rankings are available only for orders recorded with item details.</p>`;
  } else if(tab==='promotions'){
-  const draft=promotions.find(p=>p.id===editingPromotion);
-  const themes=['Seasonal','Product spotlight','Holiday sale','New arrival','Client appreciation'];
-  const starter={Seasonal:['A little seasonal self-care','Make a little time for yourself this season. Explore skincare selected to support your routine.','Explore skincare'], 'Product spotlight':['A closer look at your routine','Discover a skincare favorite and find the right addition to your daily routine.','Shop products'], 'Holiday sale':['A special treat for you','Celebrate the season with a little care for your skin. Visit our shop to explore current offers.','Visit the shop'], 'New arrival':['Something new for your routine','There is something new at Techniq Skin & Beauty. Take a look and discover your next favorite.','Explore now'], 'Client appreciation':['Thank you for being here','Your support means so much to us. Thank you for being part of the Techniq community.','Visit Techniq']};
-  content.innerHTML=`<div class="section-actions"><button id="new-promo">+ Create email</button></div><div class="promotion-layout"><div class="card campaign-panel"><div class="panel-heading"><span class="step-label">01 · EMAIL</span><h3>Choose your message</h3><p class="muted">Select a saved email or create a new one above.</p></div><label>Email draft<select id="send-draft"><option value="">Choose a draft</option>${promotions.map(p=>`<option value="${esc(p.id)}">${esc(p.heading)}</option>`).join('')}</select></label><div class="panel-heading recipient-heading"><span class="step-label">02 · AUDIENCE</span><h3>Choose recipients</h3><p class="muted">Clients with promotional consent can be selected.</p></div><div class="recipient-toolbar"><label class="check"><input type="checkbox" id="select-all-recipients"> Select all eligible</label><span id="recipient-count" class="selection-count">0 selected</span></div><div class="recipient-list">${customers.map(c=>`<label class="recipient-row"><input type="checkbox" class="recipient" value="${esc(c.id)}" ${c.marketing_consent?'':'disabled'}><span><strong>${esc(c.name)}</strong><small>${esc(c.email)}${c.marketing_consent?'':' · No promotional consent'}</small></span></label>`).join('')||'<p>No clients yet.</p>'}</div><div class="campaign-footer"><button type="button" id="send-promotion" disabled>Send email</button><span class="muted">Choose an email and recipients to continue.</span></div><p id="send-promotion-status" role="status" aria-live="polite"></p></div><aside class="card drafts-panel"><div class="panel-heading"><span class="step-label">YOUR LIBRARY</span><h3>Saved emails</h3></div>${promotions.map(p=>`<div class="record-row"><div><strong>${esc(p.heading)}</strong><div class="muted">${esc(p.template)} · Draft</div></div><button class="secondary" data-promotion="${esc(p.id)}">View details</button></div>`).join('')||'<div class="draft-empty"><h4>No saved emails yet</h4><p>Create your first email using a seasonal, product, or client appreciation template.</p><button class="secondary" id="empty-new-promo">Create an email</button></div>'}</aside></div>`;
-  const openPromo=p=>{showDialog(p?'Edit promotional email':'Create promotional email',`<form id="promo-form"><label>Promotional email type<select name="template">${themes.map(t=>`<option ${p?.template===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label><button type="button" class="secondary" id="starter-copy">Use starter copy</button>${field('heading','Heading',p?.heading||'','text',true)}${area('body','Message',p?.body||'')}${field('button_text','Button text',p?.button_text||'')}${field('button_url','Button link',p?.button_url||'','url')}<button>Save draft</button></form><div class="email-preview"><h3 id="preview-heading"></h3><p id="preview-body" class="preserve"></p><span id="preview-button"></span></div>`);const form=$('#promo-form');const preview=()=>{const f=new FormData(form);$('#preview-heading').textContent=f.get('heading')||'Your heading';$('#preview-body').textContent=f.get('body')||'Your message will appear here.';$('#preview-button').textContent=f.get('button_text')||'Your button'};form.oninput=preview;$('#starter-copy').onclick=()=>{if(form.elements.heading.value||form.elements.body.value)return modalStatus('Clear the heading and message before adding starter copy.');const [heading,body,button]=starter[form.elements.template.value];form.elements.heading.value=heading;form.elements.body.value=body;form.elements.button_text.value=button;form.elements.button_url.value='https://techniqskinandbeauty.com/products.html';preview()};preview();form.onsubmit=async e=>{e.preventDefault();const f=new FormData(form);if(!f.get('body').trim())return modalStatus('Enter a message.');if(await save('portal_promotions',Object.fromEntries(f.entries()),p?.id))closeDialog()}};
-  const updateSelection=()=>{const selected=document.querySelectorAll('.recipient:checked').length,eligible=document.querySelectorAll('.recipient:not(:disabled)').length;$('#recipient-count').textContent=selected+' selected';$('#send-promotion').disabled=!selected||!$('#send-draft').value;$('#select-all-recipients').checked=eligible>0&&selected===eligible;$('#select-all-recipients').indeterminate=selected>0&&selected<eligible;};$('#select-all-recipients').onchange=e=>{document.querySelectorAll('.recipient:not(:disabled)').forEach(x=>x.checked=e.target.checked);updateSelection()};document.querySelectorAll('.recipient').forEach(x=>x.onchange=updateSelection);$('#send-draft').onchange=updateSelection;
-  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent)throw Error(data?.error||'Send could not be confirmed. Check Brevo before retrying.');message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{e.target.disabled=false}};
-  $('#new-promo').onclick=()=>openPromo();if($('#empty-new-promo'))$('#empty-new-promo').onclick=()=>openPromo();document.querySelectorAll('[data-promotion]').forEach(b=>b.onclick=()=>openPromo(promotions.find(p=>p.id===b.dataset.promotion)));
+  content.innerHTML = `
+    <div class="promo-toolbar">
+      <div class="promo-views" role="group" aria-label="Promotions views">
+        <button class="secondary" data-view="campaign" aria-controls="promo-campaign">Choose your message</button>
+        <button class="secondary" data-view="library" aria-controls="promo-library">Email library</button>
+      </div>
+      <button id="new-promo">Create email</button>
+    </div>
+    <section id="promo-campaign" class="card campaign-panel">
+      <div class="campaign-columns">
+        <div>
+          <h3>Message</h3>
+          <label>Saved email<select id="send-draft"><option value="">Choose a draft</option>${promotions.map(p=>`<option value="${esc(p.id)}">${esc(p.heading)}</option>`).join('')}</select></label>
+          <p id="draft-summary" class="muted"></p>
+          <button type="button" class="secondary" id="review-draft" hidden>Preview and edit</button>
+          ${promotions.length ? '' : '<p class="muted">Create an email to save your first draft.</p>'}
+        </div>
+        <div>
+          <h3>Recipients</h3>
+          <div class="recipient-toolbar"><label class="check"><input type="checkbox" id="select-all-recipients"> Select all eligible</label><span id="recipient-count" class="selection-count">0 selected</span></div>
+          <div class="recipient-list">${customers.map(c=>`<label class="recipient-row"><input type="checkbox" class="recipient" value="${esc(c.id)}" ${c.marketing_consent?'':'disabled'}><span><strong>${esc(c.name)}</strong><small>${esc(c.email)}${c.marketing_consent?'':' · No promotional consent'}</small></span></label>`).join('')||'<p>No clients yet.</p>'}</div>
+        </div>
+      </div>
+      <div class="campaign-footer"><button type="button" id="send-promotion" disabled>Send email</button><p id="send-promotion-status" role="status"></p></div>
+    </section>
+    <section id="promo-library" class="card drafts-panel" hidden>
+      <h3>Email templates</h3><div class="template-library">${Object.keys(promotionTemplates).map(name=>`<button type="button" class="secondary" data-template="${esc(name)}">${esc(name)}</button>`).join('')}</div>
+      <h3>Saved emails</h3>
+      ${promotions.map(p=>`<div class="record-row"><div><strong>${esc(p.heading)}</strong><div class="muted">${esc(p.template)}</div></div><button class="secondary" data-promotion="${esc(p.id)}">Preview and edit</button><button class="secondary" data-use="${esc(p.id)}">Select for sending</button></div>`).join('')||'<p class="muted">Choose a template above to create your first draft.</p>'}
+    </section>`;
+  function switchView(view) {
+    promotionView = view;
+    $('#promo-campaign').hidden = view !== 'campaign';
+    $('#promo-library').hidden = view !== 'library';
+    content.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+  }
+  content.querySelectorAll('[data-view]').forEach(button => button.onclick = () => switchView(button.dataset.view));
+  switchView(promotionView);
+  function selectedDraft() {
+    return promotions.find(p => p.id === $('#send-draft').value);
+  }
+  $('#review-draft').onclick = () => openPromo(selectedDraft());
+  content.querySelectorAll('[data-use]').forEach(button => button.onclick = () => {
+    $('#send-draft').value = button.dataset.use;
+    $('#send-draft').dispatchEvent(new Event('change'));
+    switchView('campaign');
+    $('#review-draft').focus();
+  });
+  const updateSelection=()=>{const selected=document.querySelectorAll('.recipient:checked').length,eligible=document.querySelectorAll('.recipient:not(:disabled)').length;$('#recipient-count').textContent=selected+' selected';$('#send-promotion').disabled=!selected||!$('#send-draft').value;$('#select-all-recipients').checked=eligible>0&&selected===eligible;$('#select-all-recipients').indeterminate=selected>0&&selected<eligible;};$('#select-all-recipients').onchange=e=>{document.querySelectorAll('.recipient:not(:disabled)').forEach(x=>x.checked=e.target.checked);updateSelection()};document.querySelectorAll('.recipient').forEach(x=>x.onchange=updateSelection);$('#send-draft').onchange=()=>{
+    const draft = selectedDraft();
+    $('#draft-summary').textContent = draft?.body || '';
+    $('#review-draft').hidden = !draft;
+    updateSelection();
+  };
+  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent)throw Error(data?.error||'Send could not be confirmed. Check Brevo before retrying.');message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{updateSelection()}};
+  document.querySelectorAll('[data-template]').forEach(button=>button.onclick=()=>openPromo(null,button.dataset.template));
+  $('#new-promo').onclick=()=>openPromo();document.querySelectorAll('[data-promotion]').forEach(b=>b.onclick=()=>openPromo(promotions.find(p=>p.id===b.dataset.promotion)));
  } else {
   content.innerHTML=`<div class="card"><p class="notice">Set the online consultation price and product follow-up interval.</p><form id="settings-form">${field('consultation_price','Consultation price ($)',settings?.consultation_price??0,'number',true)}${field('followup_days','Product follow-up after (days)',settings?.followup_days??90,'number',true)}<button>Save settings</button></form><hr><h3>Connections</h3><p>Square, Brevo, Pushover and Google Calendar are connected. New consultations receive a Google Meet link automatically. Open a consultation to view its link or any connection issue.</p></div>`;
   $('#settings-form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target), price=Number(f.get('consultation_price')), days=Number(f.get('followup_days'));if(price<0||!Number.isInteger(days)||days<1||days>730)return status('Enter a valid price and 1–730 days.',true);const {error}=await db.from('portal_settings').upsert({id:true,consultation_price:price,followup_days:days});if(error)status(error.message,true);else{await refresh();status('Saved.')}};

@@ -20,3 +20,28 @@ select{appearance:none;-webkit-appearance:none;display:block;min-height:48px;lin
 /* The topbar owns the page title; content starts with its actions. */
 .section-actions{justify-content:flex-end}.calendar-toolbar>div>.muted{margin:0}.page-description{display:none}.section-actions:empty{display:none}
 .sidebar-brand{position:relative;justify-content:center}.sidebar-brand .brand{text-align:center;margin-inline:auto}.brand-wordmark{text-align:center}.sidebar-brand .sidebar-close{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+
+dialog.promo-dialog { width:min(1200px,calc(100% - 32px)); max-width:none; }
+.promo-composer { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1fr); align-items:start; gap:28px; }
+#promo-form textarea { min-height:260px; font-size:16px; line-height:1.6; }
+.promo-settings summary { cursor:pointer; font-weight:600; }
+.promo-settings label { margin-top:14px; }
+.promo-preview { min-width:0; }
+.promo-preview h3 { margin:0; }
+.promo-preview p { overflow-wrap:anywhere; }
+.promo-preview iframe { width:100%; height:clamp(350px,65vh,760px); border:1px solid #dcdee8; border-radius:12px; background:#f3f3f8; }
+.template-library { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+@media (max-width:720px) {
+  dialog.promo-dialog { width:calc(100% - 16px); }
+  .promo-composer { grid-template-columns:minmax(0,1fr); gap:24px; }
+  #promo-form textarea { min-height:180px; }
+}
+.promo-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.promo-views { display:flex; gap:4px; padding:4px; background:#efeff4; border-radius:12px; }
+.promo-views button.secondary { background:transparent; border-color:transparent; box-shadow:none; }
+.promo-views button[aria-pressed="true"] { background:white; color:#302e2d; box-shadow:0 1px 4px #302e2d24; }
+.campaign-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(20px,4vw,56px); }
+.campaign-columns h3,.drafts-panel>h3:first-child { margin-top:0; }
+#draft-summary { white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+#promo-library .record-row>div { flex:1; }
+@media (max-width:760px) { .campaign-columns { grid-template-columns:minmax(0,1fr); } }

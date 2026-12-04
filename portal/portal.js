@@ -43,6 +43,17 @@ const promotionTemplates = {
   'Custom email': ['A note from Shaniqua at Techniq Skin & Beauty', 'Visit our website', homeUrl]
 };
 
+const emailFonts = {
+  "Arial": "Arial,Helvetica,sans-serif",
+  "Inter": "Inter,Arial,Helvetica,sans-serif",
+  "Playfair Display": "'Playfair Display',Georgia,serif",
+  "Georgia": "Georgia,serif",
+  "Helvetica": "Helvetica,Arial,sans-serif",
+  "Segoe UI": "'Segoe UI',Arial,sans-serif",
+  "Roboto": "Roboto,Arial,sans-serif",
+  "System UI": "system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif",
+};
+
 let promotionView = 'campaign';
 
 function openPromo(draft, initialTemplate = 'Seasonal') {
@@ -53,6 +64,7 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
     <div class="promo-composer">
       <form id="promo-form">
         <label>Email template<select name="template">${names.map(name => `<option ${name === template ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
+        <label>Email font<select name="font_family">${Object.keys(emailFonts).map(name=>`<option value="${esc(name)}" ${name===(draft?.font_family || 'Arial')?'selected':''}>${esc(name)}${name==='Arial'?' · Default':''}</option>`).join('')}</select></label>
         <label>Message body<textarea name="body" required placeholder="Write your message here…">${esc(draft?.body)}</textarea></label>
         <fieldset class="media-tools"><legend>Images and attachments</legend>
           <label>Insert a picture<input type="file" accept="image/jpeg,image/png,image/gif" multiple data-file-kind="image"></label>
@@ -69,7 +81,7 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       </form>
       <section class="promo-preview"><h3>Live email preview</h3>
         <p>Subject · <strong id="promo-subject"></strong></p>
-        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=3"></iframe>
+        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=4"></iframe>
       </section>
     </div>`);
   $('#portal-dialog').classList.add('promo-dialog');
@@ -79,8 +91,11 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
   const media = emailMediaEditor(form,draft?.media,preview);
   function preview() {
     $('#promo-subject').textContent = fields.heading.value;
+    const font=emailFonts[fields.font_family.value] || emailFonts.Arial;
+    fields.body.style.fontFamily=font;
     const doc = frame.contentDocument;
     if (!doc?.getElementById('heading')) return;
+    doc.body.style.fontFamily=font;
     doc.getElementById('heading').textContent = fields.heading.value;
     media.render(doc);
     doc.getElementById('cta').textContent = fields.button_text.value;

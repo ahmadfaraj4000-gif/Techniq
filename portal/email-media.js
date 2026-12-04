@@ -3,6 +3,8 @@ function emailMediaEditor(form, existing, preview) {
   const bucket = db.storage.from('email-media');
   const items = (existing || []).map(item => ({...item}));
   const urls = [];
+  const sizeField=form.elements.poster_size;
+  const sizeLimits={small:420,medium:600,large:780,fluid:0};
   const list = form.querySelector('.media-list');
   const body = form.elements.body;
   const paragraphs = () => body.value.replaceAll('\r\n','\n').split(/\n[ \t]*\n+/);
@@ -54,6 +56,10 @@ function emailMediaEditor(form, existing, preview) {
         ${item.kind==='pdf' ? '<small>PDF attachment</small>' : `
         <label>Position<select data-setting="after">${options(positions,item.after)}</select></label>
         <label>Alignment<select data-setting="align">${options([['left','Left'],['center','Center'],['right','Right']],item.align)}</select></label>
+        <fieldset class="poster-presets"><legend>Proportional poster size</legend>
+          <div>${Object.entries(sizeLimits).map(([size,limit])=>`<button type="button" class="secondary" data-preset="${size}" aria-pressed="${sizeField.value===size && item.widthPercent===100 && item.heightPx==null}">${size==='fluid'?'Full width':size[0].toUpperCase()+size.slice(1)}${limit?`<small>${limit} px</small>`:''}</button>`).join('')}</div>
+          <small>Sets the email width and fits this picture edge to edge at its original proportions.</small>
+        </fieldset>
         <div class="image-sizing">
           <label for="image-width-${i}">Image width</label>
           <output for="image-width-${i}" data-width-label>${item.widthPercent == null ? esc(item.width)+' px' : esc(item.widthPercent)+'%'}</output>
@@ -79,6 +85,11 @@ function emailMediaEditor(form, existing, preview) {
     const item=items[Number(event.target.closest('[data-index]').dataset.index)];
     const doc = form.closest('.promo-composer').querySelector('iframe').contentDocument;
     const image = doc?.getElementById('media-'+item.path);
+    function syncPresetButtons() {
+      event.target.closest('.media-item').querySelectorAll('[data-preset]').forEach(button=>{
+        button.setAttribute('aria-pressed',String(button.dataset.preset===sizeField.value && item.widthPercent===100 && item.heightPx==null));
+      });
+    }
     if (setting === 'heightMode' || setting === 'heightPx') {
       const controls=event.target.closest('.media-item').querySelector('[data-height-controls]');
       const slider=controls.querySelector('input');
@@ -91,6 +102,7 @@ function emailMediaEditor(form, existing, preview) {
       controls.querySelector('output').textContent=slider.value+' px';
       slider.setAttribute('aria-valuetext',slider.value+' pixels');
       if(image) image.style.height=item.heightPx == null?'auto':item.heightPx+'px';
+      syncPresetButtons();
       event.stopPropagation();
       return;
     }
@@ -102,12 +114,26 @@ function emailMediaEditor(form, existing, preview) {
       event.target.setAttribute('aria-valuetext',item.widthPercent+' percent of message width');
       doc?.body.classList.add('wide-poster');
       if (image) image.style.width = item.widthPercent+'%';
+      syncPresetButtons();
       event.stopPropagation();
       return;
     }
     item[setting]=setting==='after' ? Number(event.target.value) : event.target.value;
   };
   list.onclick = event => {
+    const preset=event.target.closest('[data-preset]');
+    if(preset){
+      const index=Number(preset.closest('[data-index]').dataset.index);
+      const item=items[index];
+      sizeField.value=preset.dataset.preset;
+      item.widthPercent=100;
+      delete item.width;
+      delete item.heightPx;
+      renderControls();
+      preview();
+      list.querySelector(`[data-index="${index}"] [data-preset="${sizeField.value}"]`).focus({preventScroll:true});
+      return;
+    }
     if (event.target.closest('[data-fill-width]')) {
       const slider = event.target.closest('.media-item').querySelector('[data-setting="widthPercent"]');
       slider.value = '100';
@@ -123,6 +149,8 @@ function emailMediaEditor(form, existing, preview) {
   renderControls();
   return {
     render(doc) {
+      const limit=sizeLimits[sizeField.value];
+      doc.body.style.setProperty('--poster-max',limit ? limit+'px' : 'none');
       doc.body.classList.toggle('wide-poster',items.some(item=>item.kind==='image' && item.widthPercent!=null));
       const container=doc.getElementById('body');
       const parts=paragraphs();

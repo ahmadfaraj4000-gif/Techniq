@@ -85,3 +85,9 @@ details > summary:focus-visible { outline:2px solid #76574a; outline-offset:2px;
 
 .image-sizing[hidden] { display:none; }
 .image-sizing [data-setting=heightPx] {grid-column:1/-1}
+
+.poster-presets {min-width:0;margin:18px 0;padding:0;border:0}
+.poster-presets div {display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.poster-presets button.secondary {min-height:44px}
+.poster-presets button[aria-pressed=true] {background:#6b4f3a;color:#fff;border-color:#6b4f3a}
+.poster-presets button small {color:inherit}

@@ -11,7 +11,7 @@ Deno.serve(async(req:Request)=>{if(req.method==='OPTIONS')return new Response('o
  let content;
  try { content=campaignContent(draft.body,draft.media ?? [],env('SUPABASE_URL')); }
  catch { return reply({error:'Review the attachments in this draft before sending.'},400); }
- const html=brandEmail({fontFamily:draft.font_family,eyebrow:'A little care, just for you',title:draft.heading,preheader:draft.body.slice(0,140),body:`<p style="margin:0 0 16px;${content.widePoster?'padding:0 26px;':''}">Hi {{ contact.FIRSTNAME|default:"there" }},</p>${content.html}`,button:draft.button_url&&draft.button_text?{label:draft.button_text,url:draft.button_url}:undefined,marketing:true,widePoster:content.widePoster});
+ const html=brandEmail({posterSize:draft.poster_size,fontFamily:draft.font_family,eyebrow:'A little care, just for you',title:draft.heading,preheader:draft.body.slice(0,140),body:`<p style="margin:0 0 16px;${content.widePoster?'padding:0 26px;':''}">Hi {{ contact.FIRSTNAME|default:"there" }},</p>${content.html}`,button:draft.button_url&&draft.button_text?{label:draft.button_text,url:draft.button_url}:undefined,marketing:true,widePoster:content.widePoster});
  const htmlBytes=new TextEncoder().encode(html).length;
  if(htmlBytes >= 1000000) return reply({error:'Shorten the email before sending.'},400);
  if(content.attachmentUrl){

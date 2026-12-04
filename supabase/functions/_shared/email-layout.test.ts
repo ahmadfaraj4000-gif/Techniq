@@ -25,3 +25,13 @@ Deno.test('campaign headings, body, button and footer share the selected font',(
   assert(families.length>=8 && families.every(value=>value===stack));
  }
 });
+
+Deno.test('edge-to-edge posters can cap the card width while retaining fluid mobile sizing',()=>{
+ const base={eyebrow:'Care',title:'Poster',preheader:'',body:'Hello',marketing:true,widePoster:true};
+ for(const [size,width] of [['small',420],['medium',600],['large',780]] as const){
+  const html=brandEmail({...base,posterSize:size});
+  assert(html.includes('width="100%" cellspacing="0" cellpadding="0" border="0" style="table-layout:fixed;max-width:'+width+'px;'));
+  assert(html.includes('padding:32px 0px 28px'));
+ }
+ assert(!brandEmail(base).includes('table-layout:fixed;max-width:'));
+});

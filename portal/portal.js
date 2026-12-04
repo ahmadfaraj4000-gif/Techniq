@@ -66,6 +66,7 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
         <label>Email template<select name="template">${names.map(name => `<option ${name === template ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
         <label>Email font<select name="font_family">${Object.keys(emailFonts).map(name=>`<option value="${esc(name)}" ${name===(draft?.font_family || 'Arial')?'selected':''}>${esc(name)}${name==='Arial'?' · Default':''}</option>`).join('')}</select></label>
         <label>Message body<textarea name="body" required placeholder="Write your message here…">${esc(draft?.body)}</textarea></label>
+        <input type="hidden" name="poster_size" value="${esc(draft ? draft.poster_size || 'fluid' : 'medium')}">
         <fieldset class="media-tools"><legend>Images and attachments</legend>
           <label>Insert a picture<input type="file" accept="image/jpeg,image/png,image/gif" multiple data-file-kind="image"></label>
           <label>Attach a PDF<input type="file" accept="application/pdf" data-file-kind="pdf"></label>
@@ -81,7 +82,7 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       </form>
       <section class="promo-preview"><h3>Live email preview</h3>
         <p>Subject · <strong id="promo-subject"></strong></p>
-        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=4"></iframe>
+        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=5"></iframe>
       </section>
     </div>`);
   $('#portal-dialog').classList.add('promo-dialog');

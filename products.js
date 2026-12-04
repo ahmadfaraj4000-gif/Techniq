@@ -120,8 +120,9 @@ const PRODUCTS = [
     description: "Mandelic and lactic acids make this lightly foaming wash an exfoliating step as well as a cleanser. They loosen surface buildup that can leave skin looking dull. Honey-derived ingredients and botanical extracts help the skin retain a comfortable feel as you cleanse.",
     bestFor: "Normal, oily or combination skin with dullness, congestion or uneven texture.",
     directions: "Lather on damp skin, avoiding the eyes, then wash off with warm water. Use two to four times weekly or as directed, and apply sunscreen in the morning.",
-    image: "images/shop/honey-brightening-cleanser-bottle.webp",
-    framing: [83.062, 8.686, 6.05, 16.18],
+    image: "images/shop/honey-brightening-cleanser-2oz-bottle.webp",
+    packLight: 1.09,
+    framing: [90.435, 4.665, 2.694, 17.816],
     hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness", "Hyperpigmentation"],
@@ -863,12 +864,13 @@ function matchesFilters(product) {
 function setShopPhoto(stage, frame, image, product, linked) {
   stage.classList.add("shop-stage");
   const [size, left, top, foot] = product.framing;
-  stage.style.setProperty("--cutout", `url("${new URL("images/shop/"+product.id+"-mask.png",document.baseURI).href}")`);
+  stage.style.setProperty("--cutout", `url("${new URL(product.image.replace(/-bottle\.webp$/, "-mask.png"),document.baseURI).href}")`);
   stage.style.setProperty("--size",size+"cqw");
   stage.style.setProperty("--left",left+"cqw");
   stage.style.setProperty("--top",top+"cqw");
   stage.style.setProperty("--foot",foot+"%");
   image.classList.add("shop-pack");
+  if (product.packLight) image.style.setProperty("--pack-light", product.packLight);
   if(product.hasTexture){
     const texture=document.createElement("img");
     texture.className="shop-texture";texture.alt=product.name+" texture";texture.loading="lazy";

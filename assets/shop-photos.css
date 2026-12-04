@@ -23,7 +23,7 @@
 }
 .grid .card .img-area .shop-pack,.product-page .shop-stage .shop-pack {
   position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;
-  width:var(--size);height:var(--size);left:var(--left);top:var(--top);filter:none;transform:none;
+  width:var(--size);height:var(--size);left:var(--left);top:var(--top);filter:brightness(var(--pack-light,1));transform:none;
   mask:var(--cutout) center / 100% 100% no-repeat;
 }
 .grid .card .img-area .shop-texture,.product-page .shop-stage .shop-texture {

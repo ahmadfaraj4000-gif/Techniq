@@ -3,7 +3,8 @@
   position:relative; display:block; overflow:hidden; container-type:size;
   width:100%; height:auto; aspect-ratio:1; padding:0; isolation:isolate;
   background:
-    radial-gradient(ellipse 62% 38% at 4% 82%, rgba(255,246,226,.34), transparent 92%),
+    radial-gradient(ellipse 43% 42% at 23% 66%, rgba(255,242,217,.52), transparent 94%),
+    linear-gradient(100deg, transparent 48%, rgba(93,70,91,.15)),
     linear-gradient(to bottom, transparent 70%, rgba(255,248,240,.14) 83%, transparent),
     radial-gradient(ellipse at 100% 95%, #cadbd1, transparent 44%),
     radial-gradient(ellipse at 8% 99%, #dabcb9, transparent 47%),
@@ -15,11 +16,11 @@
 .product-page .product-image.shop-stage {align-self:start}
 .shop-stage::before {
   content:""; position:absolute; left:50%; bottom:17.3%; width:var(--foot,26%); height:2.5%; border-radius:50%;
-  transform:translateX(-42%) rotate(-2deg); background:#564737; opacity:.34; filter:blur(1.1cqw);
+  transform:translateX(-42%) rotate(-2deg); background:#584535; opacity:.46; filter:blur(.85cqw);
 }
 .shop-stage::after {
   content:""; position:absolute; left:50%;bottom:18.2%; width:calc(var(--foot,26%) * 1.7);height:3%;
-  transform:skewX(-47deg) rotate(-8deg);transform-origin:left bottom;background:linear-gradient(90deg,#65534377,transparent);filter:blur(1.4cqw);z-index:-1;
+  transform:skewX(-47deg) rotate(-8deg);transform-origin:left bottom;background:linear-gradient(90deg,#65534391,transparent);filter:blur(1.4cqw);z-index:-1;
 }
 .grid .card .img-area .shop-pack,.product-page .shop-stage .shop-pack {
   position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;
@@ -46,15 +47,17 @@
 @media (hover:none),(pointer:coarse){.shop-more{opacity:1}}
 @media(prefers-reduced-motion:reduce){.shop-texture,.shop-more{transition:none!important}}
 
+.studio-bar:has(.shop-header-cart) {max-width:none;padding-inline:clamp(16px,3vw,40px)}
 .studio-controls .shop-header-cart {
- display:inline-flex;align-items:center;justify-content:center;gap:4px;
- min-width:44px;height:44px;box-sizing:border-box;padding:0 4px;
- border:0;border-radius:10px;background:transparent;color:var(--studio-brown,#6b4f3a);
- font:600 13px/1 Inter,Arial,sans-serif;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;order:1;
+ min-width:54px;height:40px;padding:0 10px;box-sizing:border-box;
+ border:1px solid #b39b88;border-radius:999px;background:transparent;color:var(--studio-brown,#6b4f3a);
+ font:600 14px/1 Inter,Arial,sans-serif;cursor:pointer;
 }
+.studio-controls:has(.shop-header-cart) {gap:8px}
 .shop-header-cart .techniq-cart-count {
- display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
- border-radius:999px;background:var(--studio-brown,#6b4f3a);color:white;font-size:11px;
+ display:inline;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:transparent;
+ color:inherit;font:inherit;font-variant-numeric:tabular-nums;
 }
 .shop-header-cart:focus-visible {outline:2px solid currentColor;outline-offset:1px}
 .product-purchase {display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:0 0 26px}

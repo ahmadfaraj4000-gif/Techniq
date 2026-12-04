@@ -3,9 +3,14 @@
   position:relative; display:block; overflow:hidden; container-type:size;
   width:100%; height:auto; aspect-ratio:1; padding:0; isolation:isolate;
   background:
-    radial-gradient(ellipse at 49% 39%, #fffcf5 0%, rgba(255,253,248,.55) 30%, transparent 65%),
-    linear-gradient(to bottom, transparent 68%, rgba(255,255,255,.3) 82%, rgba(223,218,228,.32)),
-    linear-gradient(118deg, #e5e1ec, #eeeaf1 43%, #f0e9d7);
+    radial-gradient(ellipse at 47% 36%, rgba(255,251,242,.30), transparent 57%),
+    linear-gradient(to bottom, transparent 70%, rgba(255,248,240,.14) 83%, transparent),
+    radial-gradient(ellipse at 100% 95%, #cadbd1, transparent 44%),
+    radial-gradient(ellipse at 8% 99%, #dabcb9, transparent 47%),
+    radial-gradient(ellipse at 83% 36%, #e6bda9, transparent 40%),
+    radial-gradient(ellipse at 92% 0%, #e9d0a5, transparent 60%),
+    radial-gradient(ellipse at 0% 0%, #ced6c7, transparent 52%),
+    #c6c2d4;
 }
 .product-page .product-image.shop-stage {align-self:start}
 .shop-stage::before {

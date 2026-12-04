@@ -36,3 +36,13 @@ Deno.test('uses responsive image widths and rejects invalid percentages',()=>{
   let failed=false;try{campaignContent('Body',[{...item,widthPercent}],origin)}catch{failed=true}assert(failed);
  }
 });
+
+Deno.test('poster height is independent of width and optional',()=>{
+ const poster={kind:'image',path:dir+'poster.png',align:'center',after:-1,alt:'Poster',widthPercent:100};
+ const sized=campaignContent('Message',[{...poster,heightPx:713}],origin);
+ assert(sized.widePoster && sized.html.includes('height="713"') && sized.html.includes('height:713px'));
+ assert(campaignContent('Message',[poster],origin).html.includes('height:auto'));
+ for(const heightPx of [-1,3001,42.5,'500']){
+  let failed=false;try{campaignContent('Message',[{...poster,heightPx}],origin)}catch{failed=true}assert(failed);
+ }
+});

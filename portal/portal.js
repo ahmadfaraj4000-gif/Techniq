@@ -69,7 +69,7 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       </form>
       <section class="promo-preview"><h3>Live email preview</h3>
         <p>Subject · <strong id="promo-subject"></strong></p>
-        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=2"></iframe>
+        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=3"></iframe>
       </section>
     </div>`);
   $('#portal-dialog').classList.add('promo-dialog');

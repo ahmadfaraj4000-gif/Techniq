@@ -23,7 +23,7 @@ function emailMediaEditor(form, existing, preview) {
     const filename = (file.name.replace(/\.[^.]*$/,'').replace(/[^a-z0-9_-]+/gi,'-').slice(0,90) || 'file')+'.'+ext;
     const item = {kind, path:crypto.randomUUID()+'/'+filename, file};
     if (kind === 'image') {
-      Object.assign(item,{align:'center',widthPercent:60,after:-1,alt:'',preview:URL.createObjectURL(file)});
+      Object.assign(item,{align:'center',widthPercent:100,after:-1,alt:'',preview:URL.createObjectURL(file)});
       urls.push(item.preview);
     } else {
       const old = items.findIndex(entry=>entry.kind==='pdf');
@@ -58,8 +58,16 @@ function emailMediaEditor(form, existing, preview) {
           <label for="image-width-${i}">Image width</label>
           <output for="image-width-${i}" data-width-label>${item.widthPercent == null ? esc(item.width)+' px' : esc(item.widthPercent)+'%'}</output>
           <input id="image-width-${i}" type="range" min="10" max="100" step="1" data-setting="widthPercent"
-            value="${esc(item.widthPercent ?? Math.round(item.width / 546 * 100))}">
+            value="${esc(item.widthPercent ?? Math.round(item.width / 598 * 100))}">
           <button type="button" class="secondary" data-fill-width>Fill width</button>
+        </div>
+        <label>Image height<select data-setting="heightMode">
+          ${options([['auto','Automatic · keep proportions'],['custom','Set height in pixels']],item.heightPx == null?'auto':'custom')}
+        </select></label>
+        <div class="image-sizing" data-height-controls ${item.heightPx == null?'hidden':''}>
+          <label for="image-height-${i}">Poster height</label>
+          <output data-height-label for="image-height-${i}">${esc(item.heightPx ?? 600)} px</output>
+          <input id="image-height-${i}" type="range" min="50" max="3000" step="1" data-setting="heightPx" value="${esc(item.heightPx ?? 600)}">
         </div>
         <label>Image description<input data-setting="alt" value="${esc(item.alt)}"></label>`}
         <button type="button" class="secondary" data-remove>Remove</button></div>`;
@@ -69,14 +77,30 @@ function emailMediaEditor(form, existing, preview) {
     const setting=event.target.dataset.setting;
     if (!setting) return;
     const item=items[Number(event.target.closest('[data-index]').dataset.index)];
+    const doc = form.closest('.promo-composer').querySelector('iframe').contentDocument;
+    const image = doc?.getElementById('media-'+item.path);
+    if (setting === 'heightMode' || setting === 'heightPx') {
+      const controls=event.target.closest('.media-item').querySelector('[data-height-controls]');
+      const slider=controls.querySelector('input');
+      if (setting==='heightMode') {
+        controls.hidden=event.target.value==='auto';
+        if (!controls.hidden) slider.value=Math.round(image?.getBoundingClientRect().height || 600);
+      }
+      if (controls.hidden) delete item.heightPx;
+      else item.heightPx=slider.valueAsNumber;
+      controls.querySelector('output').textContent=slider.value+' px';
+      slider.setAttribute('aria-valuetext',slider.value+' pixels');
+      if(image) image.style.height=item.heightPx == null?'auto':item.heightPx+'px';
+      event.stopPropagation();
+      return;
+    }
     if (setting === 'widthPercent') {
       item.widthPercent = event.target.valueAsNumber;
       delete item.width;
       const row = event.target.closest('[data-index]');
       row.querySelector('[data-width-label]').textContent = item.widthPercent+'%';
       event.target.setAttribute('aria-valuetext',item.widthPercent+' percent of message width');
-      const doc = form.closest('.promo-composer').querySelector('iframe').contentDocument;
-      const image = doc?.getElementById('media-'+item.path);
+      doc?.body.classList.add('wide-poster');
       if (image) image.style.width = item.widthPercent+'%';
       event.stopPropagation();
       return;
@@ -99,6 +123,7 @@ function emailMediaEditor(form, existing, preview) {
   renderControls();
   return {
     render(doc) {
+      doc.body.classList.toggle('wide-poster',items.some(item=>item.kind==='image' && item.widthPercent!=null));
       const container=doc.getElementById('body');
       const parts=paragraphs();
       container.replaceChildren();
@@ -109,6 +134,7 @@ function emailMediaEditor(form, existing, preview) {
           img.src=url(item); img.alt=item.alt; img.id='media-'+item.path;
           img.style.cssText='max-width:100%;height:auto;vertical-align:middle';
           img.style.width = item.widthPercent == null ? item.width+'px' : item.widthPercent+'%';
+          if(item.heightPx != null) img.style.height=item.heightPx+'px';
           wrapper.append(img); container.append(wrapper);
         }
         if(i<parts.length) {

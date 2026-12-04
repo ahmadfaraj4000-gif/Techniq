@@ -62,10 +62,10 @@
   nameEl.textContent = product.name;
   descEl.textContent = product.description;
 
-  bestForEl.innerHTML = `<strong>Best for:</strong> ${[
-    ...product.skinType,
-    ...product.concerns
-  ].join(", ")}`;
+  const bestForLabel = document.createElement("strong");
+  bestForLabel.textContent = "Best for ";
+  bestForEl.replaceChildren(bestForLabel, product.bestFor);
+  document.getElementById("productDirections").textContent = product.directions;
 
   variantSelect.innerHTML = "";
 

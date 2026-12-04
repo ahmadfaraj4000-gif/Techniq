@@ -62,6 +62,8 @@
       margin-bottom: 20px;
     }
 
+    .product-directions {margin:0 0 1.5rem}
+    .product-directions summary {cursor:pointer;font-weight:600}
     .best-for {
       font-size: 14px;
       margin-bottom: 20px;
@@ -123,7 +125,7 @@
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=20261204-cart">
 <script defer src="assets/studio.js"></script>
-<link rel="stylesheet" href="assets/shop-photos.css?v=1">
+<link rel="stylesheet" href="assets/shop-photos.css?v=spotlight">
 </head>
 
 <body>
@@ -159,6 +161,7 @@
 
       <p class="description" id="productDescription"></p>
 
+      <details class="product-directions" open><summary>How to use</summary><p class="description" id="productDirections"></p></details>
       <div class="variant-group">
         <label for="variantSelect">Size</label>
         <select id="variantSelect"></select>
@@ -169,8 +172,8 @@
 
   </main>
 
- <script src="products.js?v=studio-1"></script>
- <script src="product.js?v=studio-1"></script>
+ <script src="products.js?v=product-care"></script>
+ <script src="product.js?v=product-care"></script>
   <script>
   window.addEventListener("DOMContentLoaded", () => {
     if (!window.PRODUCTS) return;

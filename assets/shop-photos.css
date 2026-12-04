@@ -2,7 +2,10 @@
 .grid .shop-photo-frame .img-area,.product-page .product-image.shop-stage {
   position:relative; display:block; overflow:hidden; container-type:size;
   width:100%; height:auto; aspect-ratio:1; padding:0; isolation:isolate;
-  background: url("../images/shop/pastel-studio.jpg") center / cover, linear-gradient(125deg,#d3d4bd,#f0ceb1 42%,#d2c7d9 73%,#c2dbd1);
+  background:
+    radial-gradient(ellipse at 49% 39%, #fffcf5 0%, rgba(255,253,248,.55) 30%, transparent 65%),
+    linear-gradient(to bottom, transparent 68%, rgba(255,255,255,.3) 82%, rgba(223,218,228,.32)),
+    linear-gradient(118deg, #e5e1ec, #eeeaf1 43%, #f0e9d7);
 }
 .product-page .product-image.shop-stage {align-self:start}
 .shop-stage::before {
@@ -23,8 +26,8 @@
   opacity:0;transition:opacity .2s ease;filter:none;transform:none;z-index:1;
 }
 .shop-more {
-  position:absolute;z-index:2;inset:auto 0 0;display:grid;place-items:center;min-height:44px;
-  color:#fff;background:#664b3c;font:600 .94rem/1.3 Inter,Arial,sans-serif;opacity:0;transition:opacity .18s ease;
+  position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);display:grid;place-items:center;
+  white-space:nowrap;opacity:0;transition:opacity .18s ease;
 }
 .shop-toggle {
  position:absolute;z-index:3;right:10px;top:10px;min-height:40px;padding:6px 14px;border:1px solid #c6b2a4;
@@ -35,5 +38,5 @@
  .shop-photo-frame .shop-toggle,.product-image .shop-toggle {display:none}
 }
 .shop-stage:focus-visible .shop-texture,.shop-stage:focus-visible .shop-more,.shop-photo-frame.is-texture .shop-texture,.shop-stage.is-texture .shop-texture {opacity:1!important}
-@media (hover:none),(pointer:coarse){.shop-more{opacity:1;min-height:32px}}
+@media (hover:none),(pointer:coarse){.shop-more{opacity:1}}
 @media(prefers-reduced-motion:reduce){.shop-texture,.shop-more{transition:none!important}}

@@ -54,7 +54,7 @@ const emailFonts = {
   "System UI": "system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif",
 };
 
-let promotionView = 'campaign';
+let promotionView = 'campaign', settingsView='general';
 
 function openPromo(draft, initialTemplate = 'Seasonal') {
   const template = draft?.template ?? initialTemplate;
@@ -195,10 +195,11 @@ function render(){
   content.innerHTML=`<div class="section-actions"><a class="topbar-link" href="../products.html">View storefront</a></div><div class="sales-metrics"><div class="card metric"><span>This month</span><strong>${esc(money(salesSummary.current))}</strong><small>${salesSummary.current_count} payments</small></div><div class="card metric"><span>Last month</span><strong>${esc(money(salesSummary.previous))}</strong><small>${salesSummary.previous_count} payments</small></div><div class="card metric"><span>Recorded sales</span><strong>${esc(money(salesSummary.total))}</strong><small>${salesSummary.count} payments</small></div></div><div class="sales-layout"><div class="card"><h2>Top products</h2><p class="muted">Units sold in recorded paid online orders.</p>${top.length?`<table><thead><tr><th>Product</th><th>Units sold</th></tr></thead><tbody>${top.map(([name,n])=>`<tr><td>${esc(name)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`:'<p>No product-level sales have been recorded yet.</p>'}</div><div class="card"><h2>Recent payments</h2>${productPayments.length?`<table><thead><tr><th>Date</th><th>Amount</th></tr></thead><tbody>${productPayments.slice(0,10).map(p=>`<tr><td>${esc(fmt(p.paid_at))}</td><td>${esc(money(Number(p.amount_cents||0)))}</td></tr>`).join('')}</tbody></table>`:'<p>No online payments recorded yet.</p>'}</div></div><p class="muted">Totals include shipping and tax. Product rankings are available only for orders recorded with item details.</p>`;
  } else if(tab==='promotions'){
   content.innerHTML = `
+    <aside class="email-balance card" aria-label="Daily email allowance"><div><strong>Daily email allowance</strong><p id="allowance-count" role="status">Checking Brevo…</p></div><button id="refresh-allowance" class="secondary">Refresh balance</button></aside>
     <div class="promo-toolbar">
       <div class="promo-views" role="group" aria-label="Email views">
         <button class="secondary" data-view="campaign" aria-controls="promo-campaign">Choose your message</button>
-        <button class="secondary" data-view="library" aria-controls="promo-library">Email library</button>
+        <button class="secondary" data-view="library" aria-controls="promo-library">Email library</button><button class="secondary" data-view="birthdays" aria-controls="promo-birthdays">Birthdays</button>
       </div>
       <button id="new-promo">Create email</button>
     </div>
@@ -222,6 +223,7 @@ function render(){
       </div>
       <div class="campaign-footer"><button type="button" id="send-promotion" disabled>Send email</button><p id="send-promotion-status" role="status"></p></div>
     </section>
+    <section class="card" id="promo-birthdays" hidden><h3>Client birthdays</h3><p>Birthdays come from intake forms. Opted-in clients receive a private 10% coupon valid for 14 days.</p><div id="birthday-list" role="status"></div></section>
     <section id="promo-library" class="card drafts-panel" hidden>
       <h3>Email templates</h3><div class="template-library">${Object.keys(promotionTemplates).map(name=>`<button type="button" class="secondary" data-template="${esc(name)}">${esc(name)}</button>`).join('')}</div>
       <h3>Saved emails</h3>
@@ -229,6 +231,8 @@ function render(){
     </section>`;
   function switchView(view) {
     promotionView = view;
+    $('#promo-birthdays').hidden=view!=='birthdays';
+    if(view==='birthdays')loadBirthdays($('#birthday-list'));
     $('#promo-campaign').hidden = view !== 'campaign';
     $('#promo-library').hidden = view !== 'library';
     content.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
@@ -247,19 +251,71 @@ function render(){
   });
   content.querySelectorAll('[data-opt-in]').forEach(button => button.onclick = () => customerDialog(customers.find(c=>c.id===button.dataset.optIn)));
   $('#select-all-recipients').disabled = !customers.some(c=>c.marketing_consent);
-  const updateSelection=()=>{const selected=document.querySelectorAll('.recipient:checked').length,eligible=document.querySelectorAll('.recipient:not(:disabled)').length;$('#recipient-count').textContent=selected+' selected';$('#send-promotion').disabled=!selected||!$('#send-draft').value;$('#select-all-recipients').checked=eligible>0&&selected===eligible;$('#select-all-recipients').indeterminate=selected>0&&selected<eligible;};$('#select-all-recipients').onchange=e=>{document.querySelectorAll('.recipient:not(:disabled)').forEach(x=>x.checked=e.target.checked);updateSelection()};document.querySelectorAll('.recipient').forEach(x=>x.onchange=updateSelection);$('#send-draft').onchange=()=>{
+  let remaining=null;
+  const updateSelection=()=>{const selected=document.querySelectorAll('.recipient:checked').length,eligible=document.querySelectorAll('.recipient:not(:disabled)').length;$('#recipient-count').textContent=selected+' selected'+(remaining!==null&&selected>remaining?' · exceeds daily allowance':'');$('#send-promotion').disabled=!selected||remaining===null||selected>remaining||!$('#send-draft').value;$('#select-all-recipients').checked=eligible>0&&selected===eligible;$('#select-all-recipients').indeterminate=selected>0&&selected<eligible;};$('#select-all-recipients').onchange=e=>{document.querySelectorAll('.recipient:not(:disabled)').forEach(x=>x.checked=e.target.checked);updateSelection()};document.querySelectorAll('.recipient').forEach(x=>x.onchange=updateSelection);$('#send-draft').onchange=()=>{
     const draft = selectedDraft();
     $('#draft-summary').textContent = draft?.body || '';
     $('#review-draft').hidden = !draft;
     updateSelection();
   };
-  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent){const detail=await error?.context?.json?.().catch(()=>null);throw Error(detail?.error||data?.error||'Send could not be confirmed. Check Brevo before retrying.')}message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{updateSelection()}};
+  const balanceNode=$('#allowance-count');
+  async function reloadAllowance(){
+   const {data,error}=await db.functions.invoke('send-promotion',{body:{action:'allowance'}});
+   if(!balanceNode.isConnected)return;
+   remaining=!error&&Number.isInteger(data?.remaining)?data.remaining:null;
+   balanceNode.textContent=remaining===null?'Balance unavailable. Refresh to enable sending.':remaining+' of 300 available'+(data.source==='portal'?' · based on portal sends in the past 24 hours':' · checked against Brevo');
+   updateSelection();
+  }
+  $('#refresh-allowance').onclick=reloadAllowance;
+  reloadAllowance();
+  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent){const detail=await error?.context?.json?.().catch(()=>null);throw Error(detail?.error||data?.error||'Send could not be confirmed. Check Brevo before retrying.')}message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{await reloadAllowance()}};
   document.querySelectorAll('[data-template]').forEach(button=>button.onclick=()=>openPromo(null,button.dataset.template));
   $('#new-promo').onclick=()=>openPromo();document.querySelectorAll('[data-promotion]').forEach(b=>b.onclick=()=>openPromo(promotions.find(p=>p.id===b.dataset.promotion)));
  } else {
-  content.innerHTML=`<div class="card"><p class="notice">Set the online consultation price and product follow-up interval.</p><form id="settings-form">${field('consultation_price','Consultation price ($)',settings?.consultation_price??0,'number',true)}${field('followup_days','Product follow-up after (days)',settings?.followup_days??90,'number',true)}<button>Save settings</button></form><hr><h3>Connections</h3><p>Square, Brevo, Pushover and Google Calendar are connected. New consultations receive a Google Meet link automatically. Open a consultation to view its link or any connection issue.</p></div>`;
+  content.innerHTML=`<div class="promo-views" role="group" aria-label="Settings views"><button class="secondary" data-settings="general">General</button><button class="secondary" data-settings="coupons">Coupons</button></div><section class="card" id="coupon-settings" hidden></section><div class="card" id="general-settings"><p class="notice">Set the online consultation price and product follow-up interval.</p><form id="settings-form">${field('consultation_price','Consultation price ($)',settings?.consultation_price??0,'number',true)}${field('followup_days','Product follow-up after (days)',settings?.followup_days??90,'number',true)}<button>Save settings</button></form><hr><h3>Connections</h3><p>Square, Brevo, Pushover and Google Calendar are connected. New consultations receive a Google Meet link automatically. Open a consultation to view its link or any connection issue.</p></div>`;
+  function openSettings(view){
+   settingsView=view;
+   $('#general-settings').hidden=view!=='general';
+   $('#coupon-settings').hidden=view!=='coupons';
+   content.querySelectorAll('[data-settings]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.settings===view)));
+   if(view==='coupons')couponSettings($('#coupon-settings'));
+  }
+  content.querySelectorAll('[data-settings]').forEach(b=>b.onclick=()=>openSettings(b.dataset.settings));
+  openSettings(settingsView);
   $('#settings-form').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target), price=Number(f.get('consultation_price')), days=Number(f.get('followup_days'));if(price<0||!Number.isInteger(days)||days<1||days>730)return status('Enter a valid price and 1–730 days.',true);const {error}=await db.from('portal_settings').upsert({id:true,consultation_price:price,followup_days:days});if(error)status(error.message,true);else{await refresh();status('Saved.')}};
  }
+}
+async function loadBirthdays(node){
+ node.textContent='Loading birthdays…';
+ try{
+  const [people,gifts]=await Promise.all([rows(db.from('client_birthdays').select('*').order('month').order('day')),rows(db.from('store_coupons').select('customer_id,starts_on,delivery').not('customer_id','is',null).order('starts_on',{ascending:false}))]);
+  node.innerHTML=people.map(person=>{
+   const date=new Date(2000,person.month-1,person.day).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+   const gift=gifts.find(g=>g.customer_id===person.id);
+   const state=gift?gift.starts_on+' · '+gift.delivery:'Awaiting birthday';
+   return `<div class="record-row"><div><strong>${esc(person.name)}</strong><p>${esc(date)}</p></div><span>${esc(person.marketing_consent?state:'Email opt-in needed')}</span></div>`;
+  }).join('')||'No birthdays recorded on client intake forms yet.';
+ }catch{node.textContent='Birthdays could not load. Open this tab again to retry.'}
+}
+async function couponSettings(node){
+ node.innerHTML=`<h3>Automated coupons</h3><p><strong>Birthday gift · 10% off</strong><br>Valid for 14 days on consultations and products. Each code belongs to one client.</p><hr><h3>Create a manual coupon</h3><form id="coupon-form">
+ <label>Coupon name<input name="name" required maxlength="80" placeholder="Summer skincare"></label>
+ <div class="grid"><label>Discount type<select name="kind"><option value="percent">Percentage off</option><option value="amount">Dollars off</option></select></label><label><span id="discount-label">Percentage off (%)</span><input name="value" type="number" min="0.01" max="100" step="0.01" required></label></div>
+ <div class="grid"><label>First active date<input name="starts_on" type="date" required></label><label>Last active date (inclusive)<input name="ends_on" type="date" required></label></div>
+ <button>Generate coupon</button><p role="status" id="coupon-result"></p></form><hr><h3>Generated coupons</h3><div id="coupon-history">Loading coupons…</div>`;
+ const form=node.querySelector('form'), f=form.elements, result=node.querySelector('#coupon-result'), history=node.querySelector('#coupon-history');
+ f.kind.onchange=()=>{node.querySelector('#discount-label').textContent=f.kind.value==='percent'?'Percentage off (%)':'Amount off ($)';f.value.max=f.kind.value==='percent'?100:99999999};
+ f.starts_on.onchange=()=>{f.ends_on.min=f.starts_on.value};
+ async function list(){try{
+ const gifts=await rows(db.from('store_coupons').select('name,code,kind,value,starts_on,ends_on,customer_id').order('starts_on',{ascending:false}));
+ history.innerHTML=gifts.map(g=>`<div class="record-row"><div><strong>${esc(g.name)}</strong><p>${esc(g.code)}</p></div><div>${esc(g.kind==='amount'?'$'+Number(g.value).toFixed(2):g.value+'%')} off<br>${esc(g.starts_on)} – ${esc(g.ends_on)}</div></div>`).join('')||'No coupons generated yet.';
+ }catch{history.textContent='Coupon history could not load.'}}
+ form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;result.textContent='Generating…';
+ try{const name=f.name.value.trim(),prefix=name.toUpperCase().replace(/[^A-Z0-9]+/g,'-').slice(0,30).replace(/-$/,'')||'GIFT',code=prefix+'-'+crypto.randomUUID().slice(0,8).toUpperCase();
+ const {error}=await db.from('store_coupons').insert({name,code,kind:f.kind.value,value:Number(f.value.value),starts_on:f.starts_on.value,ends_on:f.ends_on.value});if(error)throw error;
+ result.textContent='Coupon ready to share: '+code;form.reset();f.kind.onchange();f.ends_on.min='';await list();
+ }catch{result.textContent='Could not generate the coupon. Check the discount and dates and try again.'}finally{button.disabled=false}};
+ await list();
 }
 const shell=$('#app'), sidebarToggle=$('#sidebar-toggle'), mobileToggle=$('#mobile-nav-toggle'), backdrop=$('#nav-backdrop');
 function setCollapsed(value){shell.classList.toggle('sidebar-collapsed',value);sidebarToggle.setAttribute('aria-expanded',String(!value));sidebarToggle.setAttribute('aria-label',value?'Expand navigation':'Collapse navigation');sidebarToggle.querySelector('.nav-label').textContent=value?'Expand sidebar':'Collapse sidebar';try{localStorage.setItem('techniq-sidebar-collapsed',String(value))}catch{}}

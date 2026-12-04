@@ -58,6 +58,7 @@
   imgEl.src = product.image;
   imgEl.alt = window.getAltText(product.id) || product.name;
 
+  setShopPhoto(imgEl.parentElement,imgEl.parentElement,imgEl,product,false);
   nameEl.textContent = product.name;
   descEl.textContent = product.description;
 

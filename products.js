@@ -11,7 +11,9 @@ const PRODUCTS = [
     id: "barrier-balancing-moisturizer",
     name: "Barrier Balancing Moisturizer",
     description: "Nourishing prickly pear cactus and calming bisabolol pair with humectants to enhance moisture and support the skin's texture.",
-    image: "images/barrier-balancing-moisturizer.png",
+    image: "images/shop/barrier-balancing-moisturizer-bottle.webp",
+    framing: [82.376, 9.348, 7.419, 26.987],
+    hasTexture: true,
     skinType: ["Dry", "Sensitive"],
     concerns: ["Dehydration"],
     productType: ["Moisturizer"],
@@ -21,7 +23,9 @@ const PRODUCTS = [
     id: "blemish-spot-treatment",
     name: "Blemish Spot Treatment",
     description: "Our Blemish Spot Treatment is perfect to aid in alleviating active breakouts and treating cystic acne.",
-    image: "images/blemish-spot-treatment.png",
+    image: "images/shop/blemish-spot-treatment-bottle.webp",
+    framing: [80.128, 10.197, 7.236, 15.165],
+    hasTexture: true,
     skinType: ["Acne-Prone", "Oily"],
     concerns: ["Acne"],
     productType: ["Other"],
@@ -31,7 +35,9 @@ const PRODUCTS = [
     id: "charcoal-clay-cleanser",
     name: "Charcoal Clay Cleanser",
     description: "This cleanser is infused with charcoal and kaolin clay to absorb excess oil and help prevent clogged pores.",
-    image: "images/charcoal-clay-cleanser.png",
+    image: "images/shop/charcoal-clay-cleanser-bottle.webp",
+    framing: [89.462, 5.152, 5.633, 16.238],
+    hasTexture: true,
     skinType: ["Acne-Prone", "Oily"],
     concerns: ["Acne"],
     productType: ["Cleanser"],
@@ -44,7 +50,9 @@ const PRODUCTS = [
     id: "clarifying-toner-pads",
     name: "Clarifying Toner Pads",
     description: "These clarifying toner pads help refine the look of pores and support clearer-looking skin.",
-    image: "images/clarifying-toner-pads.png",
+    image: "images/shop/clarifying-toner-pads-bottle.webp",
+    framing: [85.227, 7.442, 18.079, 37.825],
+    hasTexture: true,
     skinType: ["Acne-Prone", "Oily"],
     concerns: ["Acne"],
     productType: ["Toner"],
@@ -54,7 +62,9 @@ const PRODUCTS = [
     id: "cucumber-hydrating-toner",
     name: "Cucumber Hydrating Toner",
     description: "A hydrating toner that helps comfort and refresh the skin while supporting a balanced feel.",
-    image: "images/cucumber-hydrating-toner.png",
+    image: "images/shop/cucumber-hydrating-toner-bottle.webp",
+    framing: [72.348, 14.297, 12.138, 14.093],
+    hasTexture: false,
     skinType: ["Dry", "Sensitive"],
     concerns: ["Dehydration"],
     productType: ["Toner"],
@@ -67,7 +77,9 @@ const PRODUCTS = [
     id: "glycolic-and-retinol-pads",
     name: "Glycolic and Retinol Pads",
     description: "Exfoliating pads designed to help smooth texture and support a more refined, even-looking complexion.",
-    image: "images/glycolic-and-retinol-pads.png",
+    image: "images/shop/glycolic-and-retinol-pads-bottle.webp",
+    framing: [73.182, 12.885, 22.778, 37.825],
+    hasTexture: true,
     skinType: ["Mature"],
     concerns: ["Aging Skin", "Texture"],
     productType: ["Exfoliant", "Toner"],
@@ -77,7 +89,9 @@ const PRODUCTS = [
     id: "green-tea-citrus-cleanser",
     name: "Green Tea Citrus Cleanser",
     description: "A refreshing cleanser to help lift impurities while leaving skin feeling clean and comfortable.",
-    image: "images/green-tea-cleanser.png",
+    image: "images/shop/green-tea-citrus-cleanser-bottle.webp",
+    framing: [75.866, 11.771, 10.468, 16.122],
+    hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness"],
     productType: ["Cleanser"],
@@ -90,7 +104,9 @@ const PRODUCTS = [
     id: "honey-brightening-cleanser",
     name: "Honey Brightening Cleanser",
     description: "A brightening cleanser that supports a clearer-looking, more radiant complexion.",
-    image: "images/honey-brightening-cleanser.png",
+    image: "images/shop/honey-brightening-cleanser-bottle.webp",
+    framing: [83.062, 8.686, 6.05, 16.18],
+    hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness", "Hyperpigmentation"],
     productType: ["Cleanser"],
@@ -103,7 +119,9 @@ const PRODUCTS = [
     id: "hydrating-moisturizer",
     name: "Hydrating Moisturizer",
     description: "A daily moisturizer designed to support hydration and leave skin feeling smooth and balanced.",
-    image: "images/Hydrating-toner-cleanser.png",
+    image: "images/shop/hydrating-moisturizer-bottle.webp",
+    framing: [89.302, 5.058, 1.465, 27.18],
+    hasTexture: true,
     skinType: ["Dry"],
     concerns: ["Dehydration"],
     productType: ["Moisturizer"],
@@ -113,7 +131,9 @@ const PRODUCTS = [
     id: "mandelic-brightening-serum",
     name: "Mandelic Brightening Serum",
     description: "A brightening serum formulated to support a more even-looking tone and improved radiance.",
-    image: "images/mandelic-brightening-serum.png",
+    image: "images/shop/mandelic-brightening-serum-bottle.webp",
+    framing: [96.185, 3.41, -0.782, 19.801],
+    hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness", "Hyperpigmentation"],
     productType: ["Serum"],
@@ -123,7 +143,9 @@ const PRODUCTS = [
     id: "mint-refining-toner",
     name: "Mint Refining Toner",
     description: "A refining toner designed to help balance the look of oil and support a refreshed finish.",
-    image: "images/mint-refining-toner.png",
+    image: "images/shop/mint-refining-toner-bottle.webp",
+    framing: [79.617, 9.207, 9.884, 14.011],
+    hasTexture: false,
     skinType: ["Oily"],
     concerns: ["Acne"],
     productType: ["Toner"],
@@ -136,7 +158,9 @@ const PRODUCTS = [
     id: "pomegranate-antioxidant-cleanser",
     name: "Pomegranate Antioxidant Cleanser",
     description: "An antioxidant cleanser designed to support a clean feel while helping maintain a bright-looking complexion.",
-    image: "images/pomegranate-antioxidant-cleanser.png",
+    image: "images/shop/pomegranate-antioxidant-cleanser-bottle.webp",
+    framing: [69.623, 15.143, 14.187, 15.951],
+    hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness", "Hyperpigmentation"],
     productType: ["Cleanser"],
@@ -149,7 +173,9 @@ const PRODUCTS = [
     id: "retinol-2-scrub",
     name: "Retinol 2% Scrub",
     description: "A smoothing scrub formulated to help refine the feel of texture and support a polished look.",
-    image: "images/retinol-2-scrub.png",
+    image: "images/shop/retinol-2-scrub-bottle.webp",
+    framing: [107.819, -3.909, -4.076, 27.207],
+    hasTexture: true,
     skinType: ["Mature"],
     concerns: ["Aging Skin", "Texture"],
     productType: ["Exfoliant"],
@@ -159,7 +185,9 @@ const PRODUCTS = [
     id: "revitalizing-cucumber-treatment",
     name: "Revitalizing Cucumber Treatment",
     description: "A soothing treatment designed to comfort and refresh the skin with a hydrated, calm finish.",
-    image: "images/revitalizing-cucumber-treatment.png",
+    image: "images/shop/revitalizing-cucumber-treatment-bottle.webp",
+    framing: [95.632, 2.308, 1.929, 26.037],
+    hasTexture: true,
     skinType: ["Sensitive"],
     concerns: ["Dehydration"],
     productType: ["Mask"],
@@ -169,7 +197,9 @@ const PRODUCTS = [
     id: "vita-c-green-tea-serum",
     name: "Vita C Green Tea Serum",
     description: "A vitamin C serum designed to support brightness and a more even-looking skin tone.",
-    image: "images/vita-c-green-tea-serum.png",
+    image: "images/shop/vita-c-green-tea-serum-bottle.webp",
+    framing: [94.545, 3.651, -1.727, 19.777],
+    hasTexture: true,
     skinType: ["All"],
     concerns: ["Dullness", "Hyperpigmentation"],
     productType: ["Serum"],
@@ -312,14 +342,14 @@ async function checkoutCart() {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ cart })
+      body: JSON.stringify({ cart, coupon: document.querySelector("#cart-coupon").value.trim(), email: document.querySelector("#cart-coupon-email").value.trim() })
     });
 
     const data = await response.json();
 
     if (!response.ok || !data.checkoutUrl) {
       console.error("Square checkout error:", data);
-      TechniqUI.alert("Checkout could not be started. Your cart is saved. Please try again or contact us for help.");
+      TechniqUI.alert(data.error || "Checkout could not be started. Your cart is saved.");
       return;
     }
 
@@ -612,6 +642,7 @@ function injectCartUI() {
           <strong>Total</strong>
           <strong id="techniqGrandTotal">$0</strong>
         </div>
+        <details><summary>Have a coupon?</summary><label>Coupon code<input id="cart-coupon" maxlength="64"></label><label>Email for a birthday coupon<input id="cart-coupon-email" type="email" autocomplete="email"></label></details>
         <button class="techniq-checkout" id="techniqCheckoutBtn" type="button">Checkout</button>
         <p class="techniq-checkout-trust">Secure payment processing through Square · Order totals shown before payment</p>
         <button class="techniq-continue" id="techniqContinueBtn" type="button">Continue shopping</button>
@@ -799,6 +830,35 @@ function matchesFilters(product) {
   return skinOk && concernOk && typeOk;
 }
 
+function setShopPhoto(stage, frame, image, product, linked) {
+  stage.classList.add("shop-stage");
+  const [size, left, top, foot] = product.framing;
+  stage.style.setProperty("--cutout", `url("${new URL("images/shop/"+product.id+"-mask.png",document.baseURI).href}")`);
+  stage.style.setProperty("--size",size+"cqw");
+  stage.style.setProperty("--left",left+"cqw");
+  stage.style.setProperty("--top",top+"cqw");
+  stage.style.setProperty("--foot",foot+"%");
+  image.classList.add("shop-pack");
+  if(product.hasTexture){
+    const texture=document.createElement("img");
+    texture.className="shop-texture";texture.alt=product.name+" texture";texture.loading="lazy";
+    texture.src="images/shop/"+product.id+"-texture.webp";stage.append(texture);
+    const toggle=document.createElement("button");
+    toggle.type="button";toggle.className="shop-toggle";toggle.textContent="View texture";
+    toggle.setAttribute("aria-pressed","false");
+    toggle.onclick=()=>{
+      const active=frame.classList.toggle("is-texture");
+      toggle.setAttribute("aria-pressed",String(active));toggle.textContent=active?"View packaging":"View texture";
+    };
+    frame.append(toggle);
+    if(!linked)stage.tabIndex=0;
+  }
+  if(linked){
+    const more=document.createElement("span");more.className="shop-more";more.textContent="Learn more";stage.append(more);
+    stage.setAttribute("aria-label","Learn more about "+product.name);
+  }
+}
+
 function renderProductsPage() {
   const gridEl = document.getElementById("productsGrid");
   const countEl = document.getElementById("resultCount");
@@ -819,12 +879,15 @@ function renderProductsPage() {
     imgArea.setAttribute("aria-label", p.name);
     imgArea.className = "img-area";
 
+    const photoFrame=document.createElement("div");
+    photoFrame.className="shop-photo-frame";photoFrame.append(imgArea);
     if (p.image) {
       const img = document.createElement("img");
       img.src = p.image;
       img.alt = getAltText(p.id) || p.name;
       img.loading = "lazy";
       imgArea.appendChild(img);
+      setShopPhoto(imgArea,photoFrame,img,p,true);
     } else {
       const ph = document.createElement("div");
       ph.className = "img-ph";
@@ -903,7 +966,7 @@ function renderProductsPage() {
     body.appendChild(best);
     body.appendChild(actions);
 
-    card.appendChild(imgArea);
+    card.appendChild(photoFrame);
     card.appendChild(body);
     gridEl.appendChild(card);
   });

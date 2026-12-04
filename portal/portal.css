@@ -91,3 +91,8 @@ details > summary:focus-visible { outline:2px solid #76574a; outline-offset:2px;
 .poster-presets button.secondary {min-height:44px}
 .poster-presets button[aria-pressed=true] {background:#6b4f3a;color:#fff;border-color:#6b4f3a}
 .poster-presets button small {color:inherit}
+
+.email-balance {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.email-balance p,.record-row p{margin:.25rem 0}
+#coupon-settings,#general-settings{margin-top:1rem}
+#coupon-settings .record-row{overflow-wrap:anywhere}

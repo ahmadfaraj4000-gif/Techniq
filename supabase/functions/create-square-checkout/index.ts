@@ -1,3 +1,4 @@
+import {couponFor,discount,trackLink} from '../_shared/coupons.ts';
 Deno.serve(async (req) => {
  const cors = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
  const response = (body:unknown, status=200) => new Response(JSON.stringify(body), {status,headers:{...cors,'Content-Type':'application/json'}});
@@ -33,12 +34,16 @@ Deno.serve(async (req) => {
    lineItems.push({name:product[0]+' - '+item.variant,quantity:String(quantity),base_price_money:{amount,currency:'USD'}});
    orderItems.push({product_name:product[0],variant:item.variant,quantity,unit_amount_cents:amount});
   }
+  const coupon=await couponFor(body.coupon,body.email||'');
+  if(coupon===false)return response({error:'Check the coupon, active dates and email address.'},400);
+  const savings=coupon?discount(coupon,subtotal):0;
+  if(coupon && subtotal-savings+(subtotal<4900?1200:0)<100)return response({error:'This coupon leaves less than the $1 minimum for online payment.'},400);
   if(subtotal<4900) lineItems.push({name:'Shipping',quantity:'1',base_price_money:{amount:1200,currency:'USD'}});
   const token=Deno.env.get('SQUARE_ACCESS_TOKEN'), location=Deno.env.get('SQUARE_LOCATION_ID');
   if(!token||!location) return response({error:'Checkout is not configured.'},500);
   const base=Deno.env.get('SQUARE_ENVIRONMENT')==='sandbox'?'https://connect.squareupsandbox.com':'https://connect.squareup.com';
   const site=Deno.env.get('SITE_URL')||'https://techniqskinandbeauty.com';
-  const result=await fetch(base+'/v2/online-checkout/payment-links',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','Square-Version':'2025-08-20'},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:location,line_items:lineItems,taxes:[{name:'CT Sales Tax',percentage:'6.35',scope:'ORDER'}]},checkout_options:{redirect_url:site+'/products.html?checkout=success',ask_for_shipping_address:true}})});
+  const result=await fetch(base+'/v2/online-checkout/payment-links',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','Square-Version':'2025-08-20'},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:location,line_items:lineItems,discounts:savings?[{name:'Coupon',type:'FIXED_AMOUNT',scope:'ORDER',amount_money:{amount:savings,currency:'USD'}}]:undefined,taxes:[{name:'CT Sales Tax',percentage:'6.35',scope:'ORDER'}]},pre_populated_data:coupon&&body.email?{buyer_email:body.email}:undefined,checkout_options:{redirect_url:site+'/products.html?checkout=success',ask_for_shipping_address:true}})});
   const data=await result.json();
   if(!result.ok) {console.error('Square checkout failed',result.status);return response({error:'Unable to start checkout.'},502)}
   if(!data.payment_link?.url || !data.payment_link?.order_id) return response({error:'Unable to start checkout.'},502);
@@ -50,6 +55,7 @@ Deno.serve(async (req) => {
   if(!recorded.ok){console.error('Could not register Square checkout',recorded.status);return response({error:'Unable to start checkout.'},502)}
   const itemsRecorded=await fetch(dbUrl+'/rest/v1/storefront_order_items',{method:'POST',headers:{apikey:serviceKey,Authorization:'Bearer '+serviceKey,'Content-Type':'application/json'},body:JSON.stringify(orderItems.map(item=>({...item,square_order_id:data.payment_link.order_id})))});
   if(!itemsRecorded.ok){console.error('Could not register order items',itemsRecorded.status);return response({error:'Unable to start checkout.'},502)}
+  if(coupon)await trackLink(data.payment_link.id,coupon.expires_at);
   return response({checkoutUrl:data.payment_link.url});
  } catch(error) {console.error('Checkout error',error);return response({error:'Unable to start checkout.'},400)}
 });

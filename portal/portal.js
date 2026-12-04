@@ -199,7 +199,7 @@ function render(){
           <h3>Recipients</h3>
           <div class="recipient-toolbar"><label class="check"><input type="checkbox" id="select-all-recipients"> Select all eligible</label><span id="recipient-count" class="selection-count">0 selected</span></div>
           <div class="recipient-list">${customers.filter(c=>c.marketing_consent).map(c=>`<label class="recipient-row"><input type="checkbox" class="recipient" value="${esc(c.id)}"><span><strong>${esc(c.name)}</strong><small>${esc(c.email)}</small></span></label>`).join('')||'<p>No clients have a recorded email opt-in.</p>'}</div>
-          ${customers.some(c=>!c.marketing_consent) ? `<details class="promo-settings"><summary>Clients without a recorded opt-in (${customers.filter(c=>!c.marketing_consent).length})</summary>
+          ${customers.some(c=>!c.marketing_consent) ? `<details open class="promo-settings"><summary>Clients without a recorded opt-in (${customers.filter(c=>!c.marketing_consent).length})</summary>
             <p>If a client has agreed to promotional emails, open their profile to record it.</p>
             ${customers.filter(c=>!c.marketing_consent).map(c=>`<div class="record-row"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.email)}</div></div><button type="button" class="secondary" data-opt-in="${esc(c.id)}">Open profile</button></div>`).join('')}</details>` : ''}
         </div>

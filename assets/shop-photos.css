@@ -3,7 +3,7 @@
   position:relative; display:block; overflow:hidden; container-type:size;
   width:100%; height:auto; aspect-ratio:1; padding:0; isolation:isolate;
   background:
-    radial-gradient(ellipse at 47% 36%, rgba(255,251,242,.30), transparent 57%),
+    radial-gradient(ellipse 62% 38% at 4% 82%, rgba(255,246,226,.34), transparent 92%),
     linear-gradient(to bottom, transparent 70%, rgba(255,248,240,.14) 83%, transparent),
     radial-gradient(ellipse at 100% 95%, #cadbd1, transparent 44%),
     radial-gradient(ellipse at 8% 99%, #dabcb9, transparent 47%),
@@ -18,8 +18,8 @@
   transform:translateX(-42%) rotate(-2deg); background:#564737; opacity:.34; filter:blur(1.1cqw);
 }
 .shop-stage::after {
-  content:""; position:absolute; left:50%;bottom:17.7%; width:calc(var(--foot,26%) * 1.7);height:3%;
-  transform:skewX(-47deg) rotate(-3deg);transform-origin:left bottom;background:linear-gradient(90deg,#65534377,transparent);filter:blur(1.4cqw);z-index:-1;
+  content:""; position:absolute; left:50%;bottom:18.2%; width:calc(var(--foot,26%) * 1.7);height:3%;
+  transform:skewX(-47deg) rotate(-8deg);transform-origin:left bottom;background:linear-gradient(90deg,#65534377,transparent);filter:blur(1.4cqw);z-index:-1;
 }
 .grid .card .img-area .shop-pack,.product-page .shop-stage .shop-pack {
   position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;

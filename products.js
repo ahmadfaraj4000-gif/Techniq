@@ -402,24 +402,6 @@ function injectCartStyles() {
   const style = document.createElement("style");
   style.id = "techniqCartStyles";
   style.textContent = `
-    .techniq-cart-fab{
-      position:fixed;
-      right:18px;
-      bottom:18px;
-      z-index:2000;
-      border:none;
-      background:var(--studio-button-fill,#EBBBA8);
-      color:var(--studio-brown,#6b4f3a);
-      border-radius:999px;
-      padding:10px 14px 10px 20px;
-      min-height:44px;
-      font:600 15px/1.2 Inter,Arial,sans-serif;
-      box-shadow:0 14px 34px rgba(0,0,0,.18);
-      cursor:pointer;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
     .techniq-cart-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .techniq-cart-count{
       display:inline-grid;
@@ -587,24 +569,6 @@ function injectCartStyles() {
       text-align:center;
       line-height:1.4;
     }
-    @media (max-width: 768px){
-      .techniq-cart-fab{
-        left:0;
-        right:0;
-        bottom:0;
-        width:100%;
-        min-height:calc(50.6px + env(safe-area-inset-bottom));
-        justify-content:center;
-        border-radius:0;
-        padding:13px 18px calc(9.6px + env(safe-area-inset-bottom));
-        font-size:16px;
-        font-weight:700;
-      }
-      body:has(.techniq-cart-fab){
-        padding-bottom:calc(50.6px + env(safe-area-inset-bottom) + var(--consent-height,0px));
-      }
-      body:has(.drawer.open) .techniq-cart-fab{visibility:hidden}
-    }
     @media (max-width: 640px){
   .techniq-cart-panel{
     width:100vw;
@@ -631,19 +595,15 @@ function injectCartStyles() {
 }
 
 function injectCartUI() {
-  if (document.getElementById("techniqCartFab")) return;
+  if (document.getElementById("techniqCartPanel")) return;
 
   injectCartStyles();
 
   document.body.insertAdjacentHTML(
     "beforeend",
     `
-    <button class="techniq-cart-fab" id="techniqCartFab" type="button">
-      Cart <span class="techniq-cart-count" id="techniqCartCount">0</span>
-    </button>
-
     <span class="techniq-cart-status" id="techniqCartStatus" role="status"></span>
-    <aside class="techniq-cart-panel" id="techniqCartPanel" aria-hidden="true">
+    <aside class="techniq-cart-panel" id="techniqCartPanel" inert aria-hidden="true">
       <div class="techniq-cart-head">
         <h3>Your Routine</h3>
         <button class="studio-x" id="techniqCartClose" type="button" aria-label="Close cart"></button>
@@ -682,7 +642,7 @@ function injectCartUI() {
     `
   );
 
-  document.getElementById("techniqCartFab").addEventListener("click", openCartDrawer);
+  document.getElementById("shopCartButton").addEventListener("click", openCartDrawer);
   document.getElementById("techniqCartClose").addEventListener("click", closeCartDrawer);
   document.getElementById("techniqContinueBtn").addEventListener("click", closeCartDrawer);
   document.getElementById("techniqCheckoutBtn").addEventListener("click", checkoutCart);
@@ -694,6 +654,8 @@ function openCartDrawer() {
   injectCartUI();
   const panel = document.getElementById("techniqCartPanel");
   if (panel) {
+    panel.inert = false;
+    document.getElementById("shopCartButton").setAttribute("aria-expanded","true");
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     document.getElementById("techniqCartClose").focus({preventScroll:true});
@@ -703,9 +665,11 @@ function openCartDrawer() {
 function closeCartDrawer() {
   const panel = document.getElementById("techniqCartPanel");
   if (panel) {
+    document.getElementById("shopCartButton").setAttribute("aria-expanded","false");
+    panel.inert = true;
     panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
-    document.getElementById("techniqCartFab").focus({preventScroll:true});
+    document.getElementById("shopCartButton").focus({preventScroll:true});
   }
 }
 

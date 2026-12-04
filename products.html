@@ -646,19 +646,28 @@
     }
     /* ── CONSULTATION CTA ── */
     .consultation-cta {
-      text-align: center;
-      margin-top: 40px;
+      box-sizing:border-box;
+      width:100%;
+      margin-top:clamp(24px,4vw,44px);
+      padding:clamp(22px,3vw,36px) clamp(18px,4vw,48px);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      border:1px solid #d8c9c0;
+      border-radius:20px;
+      background:#fcf9f6;
     }
-
+    .consultation-cta h2 {margin:0 0 5px;font:500 clamp(21px,2vw,27px)/1.2 "Playfair Display",Georgia,serif}
+    .consultation-cta p {margin:0;color:#625b56;font-size:15px}
     #shop-consultation a.btn-primary {
-      min-height:52px;
-      padding:14px 32px !important;
-      font:600 16px/1.35 Inter,Arial,sans-serif !important;
+      flex:none;
+      min-height:44px;
+      padding:9px 20px !important;
+      font:600 14px/1.3 Inter,Arial,sans-serif !important;
     }
-    .consultation-cta p {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 12px;
+    @media (max-width:640px) {
+      .consultation-cta {flex-direction:column;text-align:center;gap:14px}
     }
 
    /* ── FOOTER ── */
@@ -710,8 +719,8 @@
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
 <script defer src="assets/techniq-select.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=20261204-cart">
-<script defer src="assets/studio.js"></script>
-<link rel="stylesheet" href="assets/shop-photos.css?v=pastel-studio-4">
+<script defer src="assets/studio.js?v=shop-cart"></script>
+<link rel="stylesheet" href="assets/shop-photos.css?v=header-cart">
 </head>
 <body>
 <!-- shared header -->
@@ -723,7 +732,7 @@
 <a href="consultation.html">Consultations</a>
 <a href="newsletter.html">Newsletter</a>
 <a href="intake-consent.html">Intake Form</a></nav>
-<div class="studio-controls"><a class="studio-social" href="https://www.instagram.com/techniqskinandbeauty" target="_blank" rel="noopener noreferrer" aria-label="Techniq Skin &amp; Beauty on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="studio-book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a>
+<div class="studio-controls"><button class="shop-header-cart" id="shopCartButton" type="button" aria-label="Open cart" aria-controls="techniqCartPanel" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Cart <span class="techniq-cart-count" id="techniqCartCount">0</span></button>
 <button class="studio-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="studio-menu"><i></i><i></i><i></i></button></div>
 </div></header>
 <!-- end shared header -->
@@ -749,10 +758,10 @@
 </div>
 </div>
 <section class="grid" id="productsGrid"></section>
-<div class="consultation-cta" id="shop-consultation">
-<p>Not sure what your skin needs? Book a consultation and get a routine tailored to you.</p>
+<section class="consultation-cta" id="shop-consultation" aria-labelledby="consultation-heading">
+<div><h2 id="consultation-heading">Not sure what your skin needs?</h2><p>Book a consultation and get a routine tailored to you.</p></div>
 <a class="btn-primary" href="consultation.html">Book a Consultation</a>
-</div>
+</section>
 </main>
 <div class="overlay" id="overlay"></div>
 <!-- Right drawer -->
@@ -774,7 +783,7 @@
 <div class="checks" id="productTypeFilters"></div>
 </div>
 </aside>
-<script src="products.js?v=honey-2oz"></script>
+<script src="products.js?v=header-cart"></script>
 
 
 

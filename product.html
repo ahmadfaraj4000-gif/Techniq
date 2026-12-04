@@ -124,8 +124,8 @@
 <link rel="stylesheet" href="assets/techniq-select.css?v=2"><script defer src="assets/techniq-select.js?v=1"></script>
 <link rel="stylesheet" href="assets/techniq-ui.css?v=2"><script src="assets/techniq-ui.js?v=1"></script>
 <link rel="stylesheet" href="assets/studio.css?v=20261204-cart">
-<script defer src="assets/studio.js"></script>
-<link rel="stylesheet" href="assets/shop-photos.css?v=pastel-studio-4">
+<script defer src="assets/studio.js?v=shop-cart"></script>
+<link rel="stylesheet" href="assets/shop-photos.css?v=header-cart">
 </head>
 
 <body>
@@ -138,7 +138,7 @@
 <a href="consultation.html">Consultations</a>
 <a href="newsletter.html">Newsletter</a>
 <a href="intake-consent.html">Intake Form</a></nav>
-<div class="studio-controls"><a class="studio-social" href="https://www.instagram.com/techniqskinandbeauty" target="_blank" rel="noopener noreferrer" aria-label="Techniq Skin &amp; Beauty on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a><a class="studio-book" href="https://book.squareup.com/appointments/akl2v1sa6lvvyg/location/LPYHQ6EDHX53D/services">Book Now</a>
+<div class="studio-controls"><button class="shop-header-cart" id="shopCartButton" type="button" aria-label="Open cart" aria-controls="techniqCartPanel" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Cart <span class="techniq-cart-count" id="techniqCartCount">0</span></button>
 <button class="studio-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="studio-menu"><i></i><i></i><i></i></button></div>
 </div></header>
 <!-- end shared header -->
@@ -157,22 +157,26 @@
       <h1 id="productName"></h1>
       <div class="price" id="productPrice"></div>
 
-      <div class="best-for" id="productBestFor"></div>
-
-      <p class="description" id="productDescription"></p>
-
-      <details class="product-directions" open><summary>How to use</summary><p class="description" id="productDirections"></p></details>
+      <div class="product-purchase">
       <div class="variant-group">
         <label for="variantSelect">Size</label>
         <select id="variantSelect"></select>
       </div>
 
       <button class="add-to-cart">Add to Routine</button>
+      </div>
+
+      <div class="best-for" id="productBestFor"></div>
+
+      <p class="description" id="productDescription"></p>
+
+      <details class="product-directions"><summary>How to use</summary><p class="description" id="productDirections"></p></details>
+
     </div>
 
   </main>
 
- <script src="products.js?v=honey-2oz"></script>
+ <script src="products.js?v=header-cart"></script>
  <script src="product.js?v=product-care"></script>
   <script>
   window.addEventListener("DOMContentLoaded", () => {

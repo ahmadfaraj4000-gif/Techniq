@@ -16,7 +16,8 @@
   home.href = header.querySelector('.studio-brand').href;
   home.textContent = 'Home';
   nav.prepend(home);
-  content.append(nav, header.querySelector('.studio-book').cloneNode(true), header.querySelector('.studio-social').cloneNode(true));
+  content.append(nav);
+  header.querySelectorAll('.studio-book, .studio-social').forEach(link => content.append(link.cloneNode(true)));
   document.body.append(menu);
 
   function alignClose() {
@@ -126,7 +127,7 @@
     promo.classList.remove('active');
     promo.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
-    toggle.offsetWidth ? toggle.focus({preventScroll:true}) : header.querySelector('.studio-book').focus({preventScroll:true});
+    toggle.offsetWidth ? toggle.focus({preventScroll:true}) : header.querySelector('.studio-book, .shop-header-cart').focus({preventScroll:true});
   }
   if (promo) {
     promo.addEventListener('click', event => {if (event.target === promo || event.target.closest('[data-skin-reset-close]')) closeOffer()});

@@ -51,3 +51,28 @@ dialog.promo-dialog { width:min(1400px,calc(100% - 32px)); max-width:none; }
 .media-tools label { margin:8px 0; }
 .media-tools small { display:block; color:#625b63; }
 .media-item { margin-top:14px; padding-top:14px; border-top:1px solid #dcdee8; overflow-wrap:anywhere; }
+
+/* Use the same light, open chevron as the studio footer. */
+details > summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  min-height:44px;
+  padding:6px 14px 6px 0;
+  list-style:none;
+  cursor:pointer;
+}
+details > summary::-webkit-details-marker { display:none; }
+details > summary::marker { content:""; }
+details > summary::after {
+  content:"";
+  flex:none;
+  width:9px;
+  height:9px;
+  border:solid #76574a;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+details[open] > summary::after { transform:translateY(2px) rotate(225deg); }
+details > summary:focus-visible { outline:2px solid #76574a; outline-offset:2px; border-radius:4px; }

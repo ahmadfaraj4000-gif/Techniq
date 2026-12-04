@@ -319,14 +319,17 @@
       margin-bottom: 30px;
       max-width: 460px;
     }
-    .hero-actions { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+    .hero-actions {
+      display:flex; align-items:center; justify-content:center;
+      max-width:460px; gap:clamp(8px,2vw,16px); flex-wrap:wrap;
+    }
     body.home .hero-actions a:is(.btn-primary,.btn-secondary) {
       box-sizing:border-box;
-      width: min(222px,100%);
-      min-height:48px;
-      padding:12px 26px !important;
-      font:600 15px/1.35 Inter,Arial,sans-serif !important;
+      padding:10px 14px !important;
+      font:600 14px/1.35 Inter,Arial,sans-serif !important;
     }
+    body.home .hero-actions a.btn-primary { width:clamp(142px,39vw,184px); min-height:48px; }
+    body.home .hero-actions a.btn-secondary { width:clamp(134px,36vw,156px); min-height:44px; font-size:13px !important; }
 
     .hero-right { display: flex; align-items: center; justify-content: center; }
     .hero-logo-wrap {
@@ -715,7 +718,7 @@
       .header { padding: 1rem 1.4rem; }
       .hero-split { grid-template-columns: 1fr; text-align: center; padding: 48px 24px 44px; gap: 32px; }
       .hero-sub { max-width: 100%; }
-      .hero-actions { align-items: center; }
+      .hero-actions { margin-inline:auto; }
       .hero-logo-wrap { width: 280px; height: 340px; margin: 0 auto; }
       .story-inner { grid-template-columns: 1fr; gap: 32px; }
       .story-content { grid-row: 1; }
@@ -729,7 +732,6 @@
     @media (max-width: 540px) {
       .hero-split { padding: 36px 18px 42px; gap: 26px; }
       .hero-logo-wrap { width: min(100%, 270px); height: 325px; }
-      .hero-actions { align-items: center; flex-direction: column; }
       .services-section, .story-strip, .testimonials-section, .faq-section { padding-left: 18px; padding-right: 18px; }
       .story-strip { padding-top: 52px; padding-bottom: 52px; }
       .story-photo, .story-photo img { min-height: 420px; }

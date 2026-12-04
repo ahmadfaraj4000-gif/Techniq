@@ -47,10 +47,16 @@
 @media(prefers-reduced-motion:reduce){.shop-texture,.shop-more{transition:none!important}}
 
 .studio-controls .shop-header-cart {
- display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 13px;
- border:1px solid #d7c6bb;border-radius:999px;background:#fff9f5;color:#654a39;
- font:600 14px/1.2 Inter,Arial,sans-serif;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ min-width:44px;height:44px;box-sizing:border-box;padding:0 4px;
+ border:0;border-radius:10px;background:transparent;color:var(--studio-brown,#6b4f3a);
+ font:600 13px/1 Inter,Arial,sans-serif;cursor:pointer;
 }
+.shop-header-cart .techniq-cart-count {
+ display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
+ border-radius:999px;background:var(--studio-brown,#6b4f3a);color:white;font-size:11px;
+}
+.shop-header-cart:focus-visible {outline:2px solid currentColor;outline-offset:1px}
 .product-purchase {display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:0 0 26px}
 .product-purchase .variant-group {margin:0;min-width:min(100%,155px)}
 .product-page .product-purchase button.add-to-cart {

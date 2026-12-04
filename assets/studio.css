@@ -37,6 +37,9 @@ header.studio-header {
 .studio-nav a,.studio-menu nav a {color:inherit;font-weight:600;text-decoration:none}
 .studio-controls {gap:2px;justify-self:end}
 a.studio-social {display:grid;place-items:center;width:44px;height:44px;background:transparent;color:var(--studio-brown)}
+body a.studio-social {border-radius:50%;transition:color .15s ease}
+body a.studio-social:is(:hover,:focus-visible) {color:#a05840;background:transparent}
+body a.studio-social:active {color:#79412f;background:transparent}
 .studio-social svg {display:block;width:19px;height:19px}
 .studio-toggle,.studio-x {padding:0;border:0;width:44px;height:44px;background:transparent;color:var(--studio-ink);cursor:pointer}
 button.studio-toggle {display:none}
@@ -155,8 +158,8 @@ body.home .floating-book-btn {animation:none!important;transform:none!important;
 body.home .floating-book-btn:is(:hover,:focus-visible) {background:var(--studio-button-fill);color:var(--studio-brown)}
 body.home .floating-book-btn:active {background:var(--studio-button-fill);color:var(--studio-brown)}
 body:has(.studio-consent:not([hidden])) .floating-book-btn {visibility:hidden}
-body .studio-social:is(:hover,:focus-visible),button.studio-toggle:is(:hover,:focus-visible) {background:#f5f1ee}
-body .studio-social:active,button.studio-toggle:active {background:#e5d9d0}
+button.studio-toggle:is(:hover,:focus-visible) {background:#f5f1ee}
+button.studio-toggle:active {background:#e5d9d0}
 .studio-consent button.studio-choice[aria-pressed=true] {outline:2px solid #46352c;outline-offset:-5px;text-decoration:none}
 body .floating-book-btn[hidden] {display:none!important}
 .studio-menu-scroll > * {flex-shrink:0}

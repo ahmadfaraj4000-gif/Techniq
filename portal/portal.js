@@ -118,7 +118,7 @@ function renderAvailability(content){const start=new Date(availabilityWeek),end=
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
  const content=$('#content');
- const headings={intakes:['Intake forms','Review submissions and keep client notes in one place.'],calendar:['Calendar','See consultations across the month.'],availability:['Availability','Choose which consultation times clients can book.'],dashboard:['Dashboard','Your business at a glance.'],customers:['Clients','Manage client profiles, notes, and consultation history.'],consultations:['Consultations','Manage appointments, availability, and online booking activity.'],products:['Products & sales','Review recorded online sales and open your storefront.'],promotions:['Promotions','Create and preview messages for your clients.'],settings:['Settings','Manage business preferences and connections.']};
+ const headings={intakes:['Intake forms','Review submissions and keep client notes in one place.'],calendar:['Calendar','See consultations across the month.'],availability:['Availability','Choose which consultation times clients can book.'],dashboard:['Dashboard','Your business at a glance.'],customers:['Clients','Manage client profiles, notes, and consultation history.'],consultations:['Consultations','Manage appointments, availability, and online booking activity.'],products:['Products & sales','Review recorded online sales and open your storefront.'],promotions:['Emails','Create and preview messages for your clients.'],settings:['Settings','Manage business preferences and connections.']};
  $('#page-title').textContent=headings[tab][0]; $('#page-description').textContent=headings[tab][1]; content.setAttribute('aria-label',headings[tab][0]);
  document.querySelectorAll('nav button[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(tab==='dashboard'){
@@ -149,7 +149,7 @@ function render(){
  } else if(tab==='promotions'){
   content.innerHTML = `
     <div class="promo-toolbar">
-      <div class="promo-views" role="group" aria-label="Promotions views">
+      <div class="promo-views" role="group" aria-label="Email views">
         <button class="secondary" data-view="campaign" aria-controls="promo-campaign">Choose your message</button>
         <button class="secondary" data-view="library" aria-controls="promo-library">Email library</button>
       </div>
@@ -167,7 +167,10 @@ function render(){
         <div>
           <h3>Recipients</h3>
           <div class="recipient-toolbar"><label class="check"><input type="checkbox" id="select-all-recipients"> Select all eligible</label><span id="recipient-count" class="selection-count">0 selected</span></div>
-          <div class="recipient-list">${customers.map(c=>`<label class="recipient-row"><input type="checkbox" class="recipient" value="${esc(c.id)}" ${c.marketing_consent?'':'disabled'}><span><strong>${esc(c.name)}</strong><small>${esc(c.email)}${c.marketing_consent?'':' · No promotional consent'}</small></span></label>`).join('')||'<p>No clients yet.</p>'}</div>
+          <div class="recipient-list">${customers.filter(c=>c.marketing_consent).map(c=>`<label class="recipient-row"><input type="checkbox" class="recipient" value="${esc(c.id)}"><span><strong>${esc(c.name)}</strong><small>${esc(c.email)}</small></span></label>`).join('')||'<p>No clients have a recorded email opt-in.</p>'}</div>
+          ${customers.some(c=>!c.marketing_consent) ? `<details class="promo-settings"><summary>Clients without a recorded opt-in (${customers.filter(c=>!c.marketing_consent).length})</summary>
+            <p>If a client has agreed to promotional emails, open their profile to record it.</p>
+            ${customers.filter(c=>!c.marketing_consent).map(c=>`<div class="record-row"><div><strong>${esc(c.name)}</strong><div class="muted">${esc(c.email)}</div></div><button type="button" class="secondary" data-opt-in="${esc(c.id)}">Open profile</button></div>`).join('')}</details>` : ''}
         </div>
       </div>
       <div class="campaign-footer"><button type="button" id="send-promotion" disabled>Send email</button><p id="send-promotion-status" role="status"></p></div>
@@ -195,6 +198,8 @@ function render(){
     switchView('campaign');
     $('#review-draft').focus();
   });
+  content.querySelectorAll('[data-opt-in]').forEach(button => button.onclick = () => customerDialog(customers.find(c=>c.id===button.dataset.optIn)));
+  $('#select-all-recipients').disabled = !customers.some(c=>c.marketing_consent);
   const updateSelection=()=>{const selected=document.querySelectorAll('.recipient:checked').length,eligible=document.querySelectorAll('.recipient:not(:disabled)').length;$('#recipient-count').textContent=selected+' selected';$('#send-promotion').disabled=!selected||!$('#send-draft').value;$('#select-all-recipients').checked=eligible>0&&selected===eligible;$('#select-all-recipients').indeterminate=selected>0&&selected<eligible;};$('#select-all-recipients').onchange=e=>{document.querySelectorAll('.recipient:not(:disabled)').forEach(x=>x.checked=e.target.checked);updateSelection()};document.querySelectorAll('.recipient').forEach(x=>x.onchange=updateSelection);$('#send-draft').onchange=()=>{
     const draft = selectedDraft();
     $('#draft-summary').textContent = draft?.body || '';

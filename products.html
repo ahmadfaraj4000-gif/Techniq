@@ -305,8 +305,7 @@
     @media (max-width: 640px){
       .grid{gap:10px}
       .meta-row{
-        align-items:flex-start;
-        flex-direction:column;
+        flex-wrap:wrap;
       }
     }
 
@@ -594,29 +593,35 @@
     }
   
 
-    .shop-intro {
-      max-width: 600px;
-      margin: 0 auto 30px;
-      text-align: center;
+    .catalog-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:4px 16px;
+      border-bottom:1px solid #e6ddd6;
+      padding-bottom:10px;
     }
-    .shop-intro h2 {
-      font-family:"Playfair Display", serif;
-      font-size: 2.2rem;
-      font-weight: 400;
-      margin: 0 0 14px;
-      color: var(--ink);
+    .catalog-heading h1 {
+      margin:0;
+      padding:5px 17px 7px;
+      background:#f4ede8;
+      border:1px solid #dfd1c7;
+      border-radius:999px;
+      color:#513d32;
+      font:500 22px/1.15 "Playfair Display",Georgia,serif;
     }
-    .shop-intro p {
-      font-size: 14px;
-      line-height: 1.7;
-      color: var(--ink-2);
-      margin: 0 0 10px;
+    .catalog-heading a {
+      display:inline-flex;
+      align-items:center;
+      min-height:44px;
+      color:#735340;
+      font:600 14px/1.4 Inter,Arial,sans-serif;
+      text-decoration:underline;
+      text-underline-offset:4px;
+      text-decoration-color:#b49a87;
     }
-    .shop-note {
-      font-size: 13px;
-      color: #9f7e6b;
-      margin-bottom: 0;
-    }
+    .catalog-heading a:hover {color:#442e22}
     .routine-strip {
       display:flex;
       flex-wrap:wrap;
@@ -745,11 +750,10 @@
 
 
 <main class="wrap">
-<section aria-label="Products introduction" class="shop-intro">
-<h2>Find the Right Products for Your Skin</h2>
-<p>Professional skincare selected for acne, dryness, sensitivity, and long-term skin health.</p>
-<p class="shop-note">Popular products sell out quickly</p>
-</section>
+<div class="catalog-heading">
+<h1>Products</h1>
+<a href="consultation.html" aria-label="Book a consultation for help choosing products">Book a skincare consultation</a>
+</div>
 <div class="meta-row">
 <div class="count" id="resultCount">Showing products</div>
 <div class="meta-actions">

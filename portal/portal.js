@@ -86,7 +86,23 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
     doc.getElementById('cta').textContent = fields.button_text.value;
     doc.getElementById('action').hidden = !(fields.button_text.value && fields.button_url.value);
   }
-  frame.onload = preview;
+  let previewObserver;
+  function fitPreview() {
+    previewObserver?.disconnect();
+    const body = frame.contentDocument?.body;
+    if (!body?.querySelector('#heading')) return;
+    preview();
+    const fit = () => {
+      // Include the iframe border when fitting the email to its natural height.
+      frame.style.height = Math.ceil(body.getBoundingClientRect().height + frame.offsetHeight - frame.clientHeight) + 'px';
+    };
+    fit();
+    previewObserver = new ResizeObserver(fit);
+    previewObserver.observe(body);
+    frame.contentWindow.addEventListener('pagehide', () => previewObserver.disconnect(), {once:true});
+  }
+  frame.onload = fitPreview;
+  fitPreview();
   fields.template.onchange = () => {
     const defaults = promotionTemplates[fields.template.value];
     if (defaults) [fields.heading.value, fields.button_text.value, fields.button_url.value] = defaults;

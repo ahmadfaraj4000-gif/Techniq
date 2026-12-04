@@ -23,7 +23,7 @@ function emailMediaEditor(form, existing, preview) {
     const filename = (file.name.replace(/\.[^.]*$/,'').replace(/[^a-z0-9_-]+/gi,'-').slice(0,90) || 'file')+'.'+ext;
     const item = {kind, path:crypto.randomUUID()+'/'+filename, file};
     if (kind === 'image') {
-      Object.assign(item,{align:'center',width:320,after:-1,alt:'',preview:URL.createObjectURL(file)});
+      Object.assign(item,{align:'center',widthPercent:60,after:-1,alt:'',preview:URL.createObjectURL(file)});
       urls.push(item.preview);
     } else {
       const old = items.findIndex(entry=>entry.kind==='pdf');
@@ -54,7 +54,13 @@ function emailMediaEditor(form, existing, preview) {
         ${item.kind==='pdf' ? '<small>PDF attachment</small>' : `
         <label>Position<select data-setting="after">${options(positions,item.after)}</select></label>
         <label>Alignment<select data-setting="align">${options([['left','Left'],['center','Center'],['right','Right']],item.align)}</select></label>
-        <label>Width<select data-setting="width">${options([[160,'Small'],[320,'Medium'],[520,'Full width']],item.width)}</select></label>
+        <div class="image-sizing">
+          <label for="image-width-${i}">Image width</label>
+          <output for="image-width-${i}" data-width-label>${item.widthPercent == null ? esc(item.width)+' px' : esc(item.widthPercent)+'%'}</output>
+          <input id="image-width-${i}" type="range" min="10" max="100" step="1" data-setting="widthPercent"
+            value="${esc(item.widthPercent ?? Math.round(item.width / 546 * 100))}">
+          <button type="button" class="secondary" data-fill-width>Fill width</button>
+        </div>
         <label>Image description<input data-setting="alt" value="${esc(item.alt)}"></label>`}
         <button type="button" class="secondary" data-remove>Remove</button></div>`;
     }).join('');
@@ -63,9 +69,27 @@ function emailMediaEditor(form, existing, preview) {
     const setting=event.target.dataset.setting;
     if (!setting) return;
     const item=items[Number(event.target.closest('[data-index]').dataset.index)];
-    item[setting]=['after','width'].includes(setting) ? Number(event.target.value) : event.target.value;
+    if (setting === 'widthPercent') {
+      item.widthPercent = event.target.valueAsNumber;
+      delete item.width;
+      const row = event.target.closest('[data-index]');
+      row.querySelector('[data-width-label]').textContent = item.widthPercent+'%';
+      event.target.setAttribute('aria-valuetext',item.widthPercent+' percent of message width');
+      const doc = form.closest('.promo-composer').querySelector('iframe').contentDocument;
+      const image = doc?.getElementById('media-'+item.path);
+      if (image) image.style.width = item.widthPercent+'%';
+      event.stopPropagation();
+      return;
+    }
+    item[setting]=setting==='after' ? Number(event.target.value) : event.target.value;
   };
   list.onclick = event => {
+    if (event.target.closest('[data-fill-width]')) {
+      const slider = event.target.closest('.media-item').querySelector('[data-setting="widthPercent"]');
+      slider.value = '100';
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+      return;
+    }
     if (!event.target.closest('[data-remove]')) return;
     items.splice(Number(event.target.closest('[data-index]').dataset.index),1);
     renderControls();
@@ -82,8 +106,9 @@ function emailMediaEditor(form, existing, preview) {
         for(const item of items.filter(x=>x.kind==='image' && (x.after===-1?parts.length:x.after)===i)) {
           const wrapper=doc.createElement('div'), img=doc.createElement('img');
           wrapper.style.cssText='padding:10px 0;text-align:'+item.align;
-          img.src=url(item); img.alt=item.alt; img.width=item.width;
+          img.src=url(item); img.alt=item.alt; img.id='media-'+item.path;
           img.style.cssText='max-width:100%;height:auto;vertical-align:middle';
+          img.style.width = item.widthPercent == null ? item.width+'px' : item.widthPercent+'%';
           wrapper.append(img); container.append(wrapper);
         }
         if(i<parts.length) {

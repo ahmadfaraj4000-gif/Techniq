@@ -25,3 +25,14 @@ Deno.test('preserves plain drafts and rejects invalid media',()=>{
   let failed=false;try{campaignContent('Message',media,origin)}catch{failed=true}assert(failed);
  }
 });
+
+Deno.test('uses responsive image widths and rejects invalid percentages',()=>{
+ const item={kind:'image',path:dir+'guide.jpg',align:'center',after:-1,alt:'Guide'};
+ for(const widthPercent of [10,73,100]){
+  const {html}=campaignContent('Body',[{...item,widthPercent}],origin);
+  assert(html.includes('width="'+widthPercent+'%"') && html.includes('width:'+widthPercent+'%;max-width:100%;height:auto'));
+ }
+ for(const widthPercent of [0,120,55.5,'100']){
+  let failed=false;try{campaignContent('Body',[{...item,widthPercent}],origin)}catch{failed=true}assert(failed);
+ }
+});

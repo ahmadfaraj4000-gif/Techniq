@@ -167,4 +167,3 @@ body button:is(.card-add-button,.add-to-cart).routine-added {
   background:#fff!important; color:var(--studio-brown)!important;
   box-shadow:inset 0 0 0 1px #b9a494!important;
 }
-.routine-added svg { flex:none; }

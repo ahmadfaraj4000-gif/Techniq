@@ -268,7 +268,7 @@ function addToCart(product, variant, button) {
   if (button) {
     clearTimeout(addedFeedbackTimers.get(button));
     button.classList.add("routine-added");
-    button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20c1-5 3-9 9-13"/><path d="M10 13C9 7 13 4 20 3c-1 7-4 11-10 10ZM8 16c-4 0-6-3-6-7 4 0 7 3 6 7Z"/></svg><span>Added</span>';
+    button.textContent = "Added";
     addedFeedbackTimers.set(button, setTimeout(() => {
       button.classList.remove("routine-added");
       button.textContent = "Add to Routine";
@@ -350,17 +350,28 @@ function injectCartStyles() {
       background:var(--studio-button-fill,#EBBBA8);
       color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
-      padding:13px 18px 10.4px;
-      font-family:Inter,sans-serif;
-      font-size:14px;
+      padding:10px 14px 10px 20px;
+      min-height:44px;
+      font:600 15px/1.2 Inter,Arial,sans-serif;
       box-shadow:0 14px 34px rgba(0,0,0,.18);
       cursor:pointer;
       display:flex;
       align-items:center;
-      gap:0.3em;
+      gap:10px;
     }
     .techniq-cart-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .techniq-cart-count{
+      display:inline-grid;
+      place-items:center;
+      min-width:24px;
+      height:24px;
+      padding:0 5px;
+      box-sizing:border-box;
+      border-radius:999px;
+      background:#fff8f4;
+      font-size:13px;
+      font-weight:600;
+      line-height:1;
       font-variant-numeric:tabular-nums;
     }
       .techniq-cart-panel{
@@ -567,7 +578,7 @@ function injectCartUI() {
     "beforeend",
     `
     <button class="techniq-cart-fab" id="techniqCartFab" type="button">
-      Cart <span class="techniq-cart-count" id="techniqCartCount">(0)</span>
+      Cart <span class="techniq-cart-count" id="techniqCartCount">0</span>
     </button>
 
     <span class="techniq-cart-status" id="techniqCartStatus" role="status"></span>
@@ -651,7 +662,11 @@ function updateCartUI() {
   if (shippingEl) shippingEl.textContent = money(estimatedShipping(cart));
   if (taxEl) taxEl.textContent = money(estimatedTax(cart));
   if (grandEl) grandEl.textContent = money(estimatedFinalTotal(cart));
-  if (countEl) countEl.textContent = `(${cartCount(cart)})`;
+  if (countEl) {
+    const quantity = cartCount(cart);
+    countEl.textContent = String(quantity);
+    countEl.closest("button").setAttribute("aria-label", `Open cart, ${quantity} ${quantity === 1 ? "item" : "items"}`);
+  }
 
   if (!itemsEl) return;
 

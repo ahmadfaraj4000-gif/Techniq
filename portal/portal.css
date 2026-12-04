@@ -45,3 +45,9 @@ dialog.promo-dialog { width:min(1200px,calc(100% - 32px)); max-width:none; }
 #draft-summary { white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
 #promo-library .record-row>div { flex:1; }
 @media (max-width:760px) { .campaign-columns { grid-template-columns:minmax(0,1fr); } }
+
+.media-tools { min-width:0; margin:0; border:1px solid #dcdee8; border-radius:12px; padding:16px; }
+.media-tools legend { font-weight:600; }
+.media-tools label { margin:8px 0; }
+.media-tools small { display:block; color:#625b63; }
+.media-item { margin-top:14px; padding-top:14px; border-top:1px solid #dcdee8; overflow-wrap:anywhere; }

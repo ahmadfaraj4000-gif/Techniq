@@ -1,0 +1,106 @@
+// Saved media paths are immutable so editing a draft cannot change an email already sent.
+function emailMediaEditor(form, existing, preview) {
+  const bucket = db.storage.from('email-media');
+  const items = (existing || []).map(item => ({...item}));
+  const urls = [];
+  const list = form.querySelector('.media-list');
+  const body = form.elements.body;
+  const paragraphs = () => body.value.replaceAll('\r\n','\n').split(/\n[ \t]*\n+/);
+  const url = item => item.preview || bucket.getPublicUrl(item.path).data.publicUrl;
+  const dialog = form.closest('dialog');
+  const observer = new MutationObserver(() => {
+    if (dialog.isConnected) return;
+    urls.forEach(value => URL.revokeObjectURL(value));
+    observer.disconnect();
+  });
+  observer.observe(document.body, {childList:true});
+
+  const extensions = {'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/gif':'gif'};
+  function addFile(file, kind) {
+    const ext = extensions[file.type];
+    if (!ext || (kind === 'pdf') !== (ext === 'pdf')) throw Error('Choose a PDF, or a JPG, PNG or GIF image.');
+    if (!file.size || file.size > 4000000) throw Error('Choose a nonempty file up to 4 MB.');
+    const filename = (file.name.replace(/\.[^.]*$/,'').replace(/[^a-z0-9_-]+/gi,'-').slice(0,90) || 'file')+'.'+ext;
+    const item = {kind, path:crypto.randomUUID()+'/'+filename, file};
+    if (kind === 'image') {
+      Object.assign(item,{align:'center',width:320,after:-1,alt:'',preview:URL.createObjectURL(file)});
+      urls.push(item.preview);
+    } else {
+      const old = items.findIndex(entry=>entry.kind==='pdf');
+      if (old >= 0) items.splice(old,1);
+    }
+    items.push(item);
+  }
+  for (const input of form.querySelectorAll('[data-file-kind]')) {
+    input.onchange = () => {
+      try { for (const file of input.files) addFile(file,input.dataset.fileKind); modalStatus(''); }
+      catch(error) { modalStatus(error.message); }
+      input.value='';
+      renderControls();
+      preview();
+    };
+  }
+  function options(entries,value) {
+    return entries.map(([key,text])=>`<option value="${key}" ${String(key)===String(value)?'selected':''}>${esc(text)}</option>`).join('');
+  }
+  let paragraphCount = 0;
+  function renderControls() {
+    paragraphCount = paragraphs().length;
+    const positions = [[0,'Before message'],...Array.from({length:Math.max(0,paragraphCount-1)},(_,i)=>[i+1,'After paragraph '+(i+1)]),[-1,'After message']];
+    list.innerHTML = items.map((item,i)=>{
+      if (item.after > 0 && item.after >= paragraphCount) item.after=-1;
+      const name = item.path.split('/').pop();
+      return `<div class="media-item" data-index="${i}"><strong>${esc(name)}</strong>
+        ${item.kind==='pdf' ? '<small>PDF attachment</small>' : `
+        <label>Position<select data-setting="after">${options(positions,item.after)}</select></label>
+        <label>Alignment<select data-setting="align">${options([['left','Left'],['center','Center'],['right','Right']],item.align)}</select></label>
+        <label>Width<select data-setting="width">${options([[160,'Small'],[320,'Medium'],[520,'Full width']],item.width)}</select></label>
+        <label>Image description<input data-setting="alt" value="${esc(item.alt)}"></label>`}
+        <button type="button" class="secondary" data-remove>Remove</button></div>`;
+    }).join('');
+  }
+  list.oninput = event => {
+    const setting=event.target.dataset.setting;
+    if (!setting) return;
+    const item=items[Number(event.target.closest('[data-index]').dataset.index)];
+    item[setting]=['after','width'].includes(setting) ? Number(event.target.value) : event.target.value;
+  };
+  list.onclick = event => {
+    if (!event.target.closest('[data-remove]')) return;
+    items.splice(Number(event.target.closest('[data-index]').dataset.index),1);
+    renderControls();
+    preview();
+  };
+  body.addEventListener('input',()=>{if (paragraphCount!==paragraphs().length) renderControls();});
+  renderControls();
+  return {
+    render(doc) {
+      const container=doc.getElementById('body');
+      const parts=paragraphs();
+      container.replaceChildren();
+      for(let i=0;i<=parts.length;i++) {
+        for(const item of items.filter(x=>x.kind==='image' && (x.after===-1?parts.length:x.after)===i)) {
+          const wrapper=doc.createElement('div'), img=doc.createElement('img');
+          wrapper.style.cssText='padding:10px 0;text-align:'+item.align;
+          img.src=url(item); img.alt=item.alt; img.width=item.width;
+          img.style.cssText='max-width:100%;height:auto;vertical-align:middle';
+          wrapper.append(img); container.append(wrapper);
+        }
+        if(i<parts.length) {
+          const p=doc.createElement('p'); p.style.cssText='white-space:pre-wrap;margin:0 0 16px';
+          p.textContent=parts[i] || (parts.length===1?'Your message will appear here.':'');
+          container.append(p);
+        }
+      }
+    },
+    async upload() {
+      for(const item of items) {
+        if(!item.file) continue;
+        const {error}=await bucket.upload(item.path,item.file,{contentType:item.file.type,upsert:false});
+        if(error) throw Error('Could not upload '+item.file.name+'. '+error.message);
+        delete item.file;
+      }
+      return items.map(({preview, ...saved})=>saved);
+    }
+  };
+}

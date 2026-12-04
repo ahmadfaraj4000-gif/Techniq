@@ -54,6 +54,12 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       <form id="promo-form">
         <label>Email template<select name="template">${names.map(name => `<option ${name === template ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label>
         <label>Message body<textarea name="body" required placeholder="Write your message here…">${esc(draft?.body)}</textarea></label>
+        <fieldset class="media-tools"><legend>Images and attachments</legend>
+          <label>Insert a picture<input type="file" accept="image/jpeg,image/png,image/gif" multiple data-file-kind="image"></label>
+          <label>Attach a PDF<input type="file" accept="application/pdf" data-file-kind="pdf"></label>
+          <small>One PDF per email. Leave a blank line between paragraphs to place a picture between them.</small>
+          <div class="media-list"></div>
+        </fieldset>
         <details class="promo-settings"><summary>Subject and button settings</summary>
           ${field('heading', 'Email subject and heading', draft?.heading ?? subject, 'text', true)}
           ${field('button_text', 'Button text', draft?.button_text ?? label)}
@@ -63,19 +69,20 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       </form>
       <section class="promo-preview"><h3>Live email preview</h3>
         <p>Subject · <strong id="promo-subject"></strong></p>
-        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html"></iframe>
+        <iframe title="Branded email preview" sandbox="allow-same-origin" src="promotion-preview.html?v=2"></iframe>
       </section>
     </div>`);
   $('#portal-dialog').classList.add('promo-dialog');
   const form = $('#promo-form');
   const fields = form.elements;
   const frame = $('.promo-preview iframe');
+  const media = emailMediaEditor(form,draft?.media,preview);
   function preview() {
     $('#promo-subject').textContent = fields.heading.value;
     const doc = frame.contentDocument;
     if (!doc?.getElementById('heading')) return;
     doc.getElementById('heading').textContent = fields.heading.value;
-    doc.getElementById('body').textContent = fields.body.value || 'Your message will appear here.';
+    media.render(doc);
     doc.getElementById('cta').textContent = fields.button_text.value;
     doc.getElementById('action').hidden = !(fields.button_text.value && fields.button_url.value);
   }
@@ -97,7 +104,15 @@ function openPromo(draft, initialTemplate = 'Seasonal') {
       form.querySelector('details').open = true;
       return modalStatus('Use an https link for the email button.');
     }
-    if (await save('portal_promotions', Object.fromEntries(new FormData(form)), draft?.id)) closeDialog();
+    if(form.inert) return;
+    const payload = Object.fromEntries(new FormData(form));
+    form.inert = true;
+    const done = TechniqUI.busy(form,'Saving draft…');
+    try {
+      payload.media = await media.upload();
+      if (await save('portal_promotions', payload, draft?.id) && form.isConnected) closeDialog();
+    } catch(error) { modalStatus(error.message); }
+    finally { done(); form.inert=false; }
   };
 }
 
@@ -206,7 +221,7 @@ function render(){
     $('#review-draft').hidden = !draft;
     updateSelection();
   };
-  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent)throw Error(data?.error||'Send could not be confirmed. Check Brevo before retrying.');message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{updateSelection()}};
+  $('#send-promotion').onclick=async e=>{const promotion=$('#send-draft').value,ids=[...document.querySelectorAll('.recipient:checked')].map(x=>x.value),message=$('#send-promotion-status');if(!promotion||!ids.length){message.textContent='Choose a draft and at least one opted-in recipient.';return}if(!await TechniqUI.confirm(`Send this email to ${ids.length} selected client(s)?`))return;e.target.disabled=true;message.textContent='Sending campaign…';try{const {data,error}=await db.functions.invoke('send-promotion',{body:{request_id:crypto.randomUUID(),promotion_id:promotion,customer_ids:ids}});if(error||!data?.sent){const detail=await error?.context?.json?.().catch(()=>null);throw Error(detail?.error||data?.error||'Send could not be confirmed. Check Brevo before retrying.')}message.textContent=`Campaign submitted for ${data.count} selected client(s); Brevo suppresses unsubscribed contacts.`;document.querySelectorAll('.recipient:checked').forEach(x=>x.checked=false);$('#select-all-recipients').checked=false}catch(err){message.textContent=err.message||'Send could not be confirmed. Check Brevo before retrying.'}finally{updateSelection()}};
   document.querySelectorAll('[data-template]').forEach(button=>button.onclick=()=>openPromo(null,button.dataset.template));
   $('#new-promo').onclick=()=>openPromo();document.querySelectorAll('[data-promotion]').forEach(b=>b.onclick=()=>openPromo(promotions.find(p=>p.id===b.dataset.promotion)));
  } else {

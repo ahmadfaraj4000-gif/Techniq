@@ -1,0 +1,27 @@
+import { campaignContent } from './campaign-media.ts';
+
+const dir='04a84280-7754-44c1-afa8-5d38c3143bb7/';
+const origin='https://example.test';
+function assert(value:unknown){if(!value) throw Error('Assertion failed');}
+
+Deno.test('renders placed images and keeps the PDF separate from the message',()=>{
+ const media=[
+  {kind:'image',path:dir+'skin.png',align:'right',after:1,width:320,alt:'Skin & care'},
+  {kind:'pdf',path:dir+'guide.pdf'}
+ ];
+ const result=campaignContent('Start\nsecond line\n\nFinish',media,origin);
+ assert(result.html.indexOf('Start<br>second line')<result.html.indexOf('<img'));
+ assert(result.html.indexOf('<img')<result.html.indexOf('Finish'));
+ assert(result.html.includes('align="right"') && result.html.includes('width="320"') && result.html.includes('Skin &amp; care'));
+ assert(result.attachmentUrl===origin+'/storage/v1/object/public/email-media/'+dir+'guide.pdf');
+ assert(!result.html.includes('guide.pdf'));
+});
+
+Deno.test('preserves plain drafts and rejects invalid media',()=>{
+ const original=campaignContent('<body>',[],origin);
+ assert(original.html.includes('&lt;body&gt;') && !original.attachmentUrl);
+ const pdf={kind:'pdf',path:dir+'guide.pdf'};
+ for(const media of [[pdf,pdf],[{...pdf,path:'https://other.test/a.pdf'}]]){
+  let failed=false;try{campaignContent('Message',media,origin)}catch{failed=true}assert(failed);
+ }
+});

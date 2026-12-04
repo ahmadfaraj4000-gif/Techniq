@@ -161,3 +161,10 @@ body .studio-social:active,button.studio-toggle:active {background:#e5d9d0}
 body .floating-book-btn[hidden] {display:none!important}
 .studio-menu-scroll > * {flex-shrink:0}
 @media print {footer.studio-footer {display:none}}
+
+body button:is(.card-add-button,.add-to-cart).routine-added {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  background:#fff!important; color:var(--studio-brown)!important;
+  box-shadow:inset 0 0 0 1px #b9a494!important;
+}
+.routine-added svg { flex:none; }

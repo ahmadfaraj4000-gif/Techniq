@@ -267,8 +267,10 @@ function addToCart(product, variant, button) {
   if (status) status.textContent = `${product.name} added. Cart now contains ${cartCount(cart)} items.`;
   if (button) {
     clearTimeout(addedFeedbackTimers.get(button));
-    button.textContent = "✓ Added";
+    button.classList.add("routine-added");
+    button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20c1-5 3-9 9-13"/><path d="M10 13C9 7 13 4 20 3c-1 7-4 11-10 10ZM8 16c-4 0-6-3-6-7 4 0 7 3 6 7Z"/></svg><span>Added</span>';
     addedFeedbackTimers.set(button, setTimeout(() => {
+      button.classList.remove("routine-added");
       button.textContent = "Add to Routine";
       addedFeedbackTimers.delete(button);
     }, 1800));

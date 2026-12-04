@@ -56,14 +56,14 @@
 .product-page .product-purchase button.add-to-cart {
  min-height:50px;margin:0;padding:12px 30px!important;font:600 16px/1.35 Inter,Arial,sans-serif!important;
 }
-.product-directions summary {
+:is(.product-directions,.cart-coupon) summary {
  display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:16px;
  border-block-start:1px solid #dfd5cf;list-style:none;
 }
-.product-directions summary::-webkit-details-marker {display:none}
-.product-directions summary::after {
+:is(.product-directions,.cart-coupon) summary::-webkit-details-marker {display:none}
+:is(.product-directions,.cart-coupon) summary::after {
  content:"";width:16px;height:16px;flex:none;color:#735341;
  background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,
  linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;
 }
-.product-directions[open] summary::after {background-size:14px 2px,0 0}
+:is(.product-directions,.cart-coupon)[open] summary::after {background-size:14px 2px,0 0}

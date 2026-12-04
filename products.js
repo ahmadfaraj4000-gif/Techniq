@@ -527,20 +527,35 @@ function injectCartStyles() {
       margin-bottom:14px;
       font-weight:600;
     }
+    .cart-coupon {
+      margin:4px 0 16px;
+      border-block-end:1px solid #dfd5cf;
+    }
+    .cart-coupon summary {
+      font:600 14px/1.4 Inter,Arial,sans-serif;
+      color:#654a39;cursor:pointer;
+    }
+    .cart-coupon-fields {display:grid;gap:12px;padding:2px 0 16px}
+    .cart-coupon-fields label {display:grid;gap:5px;font:500 13px/1.4 Inter,Arial,sans-serif;color:#52473f}
+    .cart-coupon-fields input {
+      box-sizing:border-box;width:100%;min-height:44px;padding:8px 12px;
+      border:1px solid #d8cac2;border-radius:10px;background:white;color:#3f3732;font-size:16px;
+    }
+    .techniq-cart-foot {max-height:70dvh;overflow-y:auto;box-sizing:border-box}
     .techniq-checkout{
       display:flex;
       align-items:center;
       justify-content:center;
       box-sizing:border-box;
       width:100%;
-      min-height:52px;
+      min-height:44px;
       border:none;
       background:var(--studio-button-fill,#EBBBA8);
       color:var(--studio-brown,#6b4f3a);
       border-radius:999px;
-      padding:14px 18px;
+      padding:10px 18px;
       cursor:pointer;
-      font:600 17px/1.4 Inter,Arial,sans-serif;
+      font:600 14px/1.4 Inter,Arial,sans-serif;
     }
     .techniq-continue{
       width:100%;
@@ -633,7 +648,7 @@ function injectCartUI() {
           <strong>Total</strong>
           <strong id="techniqGrandTotal">$0</strong>
         </div>
-        <details><summary>Have a coupon?</summary><label>Coupon code<input id="cart-coupon" maxlength="64"></label><label>Email for a birthday coupon<input id="cart-coupon-email" type="email" autocomplete="email"></label></details>
+        <details class="cart-coupon"><summary>Have a coupon?</summary><div class="cart-coupon-fields"><label>Coupon code<input id="cart-coupon" maxlength="64"></label><label>Email for a birthday coupon<input id="cart-coupon-email" type="email" autocomplete="email"></label></div></details>
         <button class="techniq-checkout" id="techniqCheckoutBtn" type="button">Checkout</button>
         <p class="techniq-checkout-trust">Secure payment processing through Square · Order totals shown before payment</p>
         <button class="techniq-continue" id="techniqContinueBtn" type="button">Continue shopping</button>

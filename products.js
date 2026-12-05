@@ -855,11 +855,13 @@ function setShopPhoto(stage, frame, image, product, linked) {
     texture.className="shop-texture";texture.alt=product.name+" texture";texture.loading="lazy";
     texture.src="images/shop/"+product.id+"-texture.webp";stage.append(texture);
     const toggle=document.createElement("button");
-    toggle.type="button";toggle.className="shop-toggle";toggle.textContent="View texture";
+    toggle.type="button";toggle.className="shop-toggle";toggle.setAttribute("aria-label","View texture of "+product.name);
+    toggle.title="View texture";
+    toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M19.5 4.5c.8 4.7-.7 10.5-5.4 13.5-3.7 2.4-8.2 1.8-9.1-1.2-.9-3.1 2.3-5.6 5.9-6.7 3.5-1.1 6.4-2.7 8.6-5.6Z"/><path d="M8.4 15.8c2.7-2.1 5.2-2 8.2-5.4"/></svg>';
     toggle.setAttribute("aria-pressed","false");
     toggle.onclick=()=>{
       const active=frame.classList.toggle("is-texture");
-      toggle.setAttribute("aria-pressed",String(active));toggle.textContent=active?"View packaging":"View texture";
+      toggle.setAttribute("aria-pressed",String(active));toggle.title=active?"View packaging":"View texture";
     };
     frame.append(toggle);
     if(!linked)stage.tabIndex=0;
@@ -970,6 +972,12 @@ function renderProductsPage() {
     });
     addButton.addEventListener("keydown", (event) => event.stopPropagation());
     actions.appendChild(addButton);
+    const detailsLink = document.createElement("a");
+    detailsLink.className = "card-details-link";
+    detailsLink.href = productUrl;
+    detailsLink.textContent = "Learn more";
+    detailsLink.setAttribute("aria-label","Learn more about "+p.name);
+    actions.appendChild(detailsLink);
 
     body.appendChild(category);
     body.appendChild(title);

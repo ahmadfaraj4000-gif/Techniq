@@ -131,15 +131,15 @@ footer.studio-footer {background:#f5f1ee;text-align:left;border:0;padding:42px m
  .studio-groups details a,.studio-credit a {display:inline-flex;align-items:center;min-height:44px}
  .studio-closing {display:grid;grid-template-columns:minmax(0,1fr);justify-content:center;justify-items:center;gap:0;border:0;margin:0;text-align:center}
 }
-.studio-consent {position:fixed;z-index:20000;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:1100px;max-height:70vh;max-height:70dvh;overflow:auto;margin:auto;padding:16px 20px;border-radius:16px;background:var(--studio-brown);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.studio-consent {position:fixed;z-index:20000;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:1100px;max-height:70vh;max-height:70dvh;overflow:auto;margin:auto;padding:16px 20px;border-radius:16px;background:var(--studio-button-fill);color:#453126;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .studio-consent[hidden],body:has(.skin-reset-modal.active) .studio-consent {display:none}
 .studio-consent p {font:inherit;color:inherit;margin:0}
-.studio-consent a {color:white;text-decoration:underline;text-underline-offset:4px}
+.studio-consent a {color:inherit;text-decoration:underline;text-underline-offset:4px}
 .studio-choices {display:flex;gap:8px;flex:none}
 button.studio-choice {font:600 13px/1.25 Inter,Arial,sans-serif;color:#563f30;background:#fff;border:0;border-radius:999px;min-height:44px;padding:8px 16px;cursor:pointer}
 button.studio-choice:is(:hover,:focus-visible) {background:#f0e7e0}
 button.studio-choice:active {background:#e5d9d0}
-.studio-consent :focus-visible {outline-color:white!important}
+.studio-consent :focus-visible {outline-color:#453126!important}
 @media(max-width:700px){.studio-consent {display:block;padding:14px}.studio-choices {display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.studio-choice {padding-inline:6px!important}}
 body:has(.studio-consent:not([hidden])) {padding-bottom:var(--consent-height,0px)}
 body:has(.studio-consent:not([hidden])) :is(.floating-book-btn,.techniq-cart-fab) {bottom:var(--consent-height,0px)}

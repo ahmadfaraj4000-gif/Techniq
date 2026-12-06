@@ -175,7 +175,7 @@ body button:is(.card-add-button,.add-to-cart).routine-added {
   box-sizing: border-box;
   flex: none;
   width: min(84vw, 100%);
-  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--studio-line);
   padding: 4px 0 0;
   color: inherit;
@@ -211,3 +211,6 @@ body button:is(.card-add-button,.add-to-cart).routine-added {
   outline: 2px solid #76574a;
   outline-offset: 2px;
 }
+
+#studio-menu[open] .studio-menu-scroll { min-height: 0; padding-bottom: clamp(12px, calc(10dvh - 38px), 44px); }
+#studio-menu[open] .studio-menu-scroll::after { content: none; }

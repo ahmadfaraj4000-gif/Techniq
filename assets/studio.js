@@ -18,7 +18,7 @@
   nav.prepend(home);
   content.append(nav);
   header.querySelectorAll('.studio-book, .studio-social').forEach(link => content.append(link.cloneNode(true)));
-  content.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
+  menu.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   document.body.append(menu);
 
   function alignClose() {
@@ -50,7 +50,7 @@
   menu.addEventListener('click', event => {if (event.target.closest('a')) dismiss()});
   menu.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const last = content.querySelector('.menu-credit a');
+    const last = menu.querySelector('.menu-credit a');
     if (event.shiftKey && document.activeElement === close) {event.preventDefault(); last.focus()}
     else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); close.focus()}
   });

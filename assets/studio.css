@@ -218,3 +218,14 @@ body button:is(.card-add-button,.add-to-cart).routine-added {
 @media (min-width:1101px) {
   .studio-header .studio-controls {column-gap:8px}
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  :is(.studio-header .studio-nav > a):hover:not(:focus-visible) {
+    color: #765943 !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
